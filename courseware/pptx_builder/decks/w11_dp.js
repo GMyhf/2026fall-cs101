@@ -215,7 +215,7 @@ print(multi_knapsack([(2, 5, 2)], 6))       # 10  —— 只有 2 个`, 0.5, 1.7
 // 1.4 binary split verification
 {
   const s = content("1.4", "1 背包问题", "验证二进制拆分的正确性");
-  text(s, "1, 2, 4, ..., 2^(t-1), k−(2^t−1) 这些数能唯一表示 0..k 之间的每个整数。", 0.5, 1.0, 9.0, 0.35, { fontSize: 12.5 });
+  text(s, "1, 2, 4, ..., 2^(t-1), k−(2^t−1) 这些数能凑出 0..k 之间的每个整数（凑法不一定唯一）。", 0.5, 1.0, 9.0, 0.35, { fontSize: 12.5 });
   codeBlock(s, `def binary_split(k):
     parts, cnt = [], 1
     while k > 0:
@@ -226,15 +226,15 @@ print(multi_knapsack([(2, 5, 2)], 6))       # 10  —— 只有 2 个`, 0.5, 1.7
     return parts
 
 
-for k in (1, 5, 7, 10, 13):
+for k in (1, 4, 5, 7, 10, 13):
     parts = binary_split(k)
     reachable = {0}
     for p in parts:
         reachable |= {r + p for r in reachable}
     assert reachable == set(range(k + 1)), k
     print(k, parts)`, 0.5, 1.45, 5.6, 3.15, { fontSize: 9.6, lang: "py" });
-  consoleBlock(s, "1 [1]\n5 [1, 2, 2]\n7 [1, 2, 4]\n10 [1, 2, 4, 3]\n13 [1, 2, 4, 6]", 6.25, 1.45, 3.25, 1.7, 11);
-  callout(s, "断言全部通过", "每个 k 拆出的「捆」都能靠子集和精确凑出 0..k 里的每一个数——这正是二进制拆分能安全替代「拆成 k 个单品」的原因。", 6.25, 3.3, 3.25, 1.3, { fontSize: 10.5, fill: C.mint, tcolor: C.dark, lsm: 1.15 });
+  consoleBlock(s, "1 [1]\n4 [1, 2, 1]\n5 [1, 2, 2]\n7 [1, 2, 4]\n10 [1, 2, 4, 3]\n13 [1, 2, 4, 6]", 6.25, 1.45, 3.25, 1.9, 11);
+  callout(s, "断言全部通过", "每个 k 都能凑出 0..k。k=4 拆成 [1,2,1]，两捆相同也没关系：0-1 背包按「第几件」区分物品。", 6.25, 3.5, 3.25, 1.1, { fontSize: 10.5, fill: C.mint, tcolor: C.dark, lsm: 1.15 });
 }
 
 // 1.5 exact fill
