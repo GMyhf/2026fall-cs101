@@ -1,5 +1,5 @@
 ## 2026fall 计概（Algo DS）每日选作
-*Updated 2026-11-20 20:59 GMT+8 Compiled by Hongfei Yan (2026 Summer)*  
+*Updated 2026-12-04 20:59 GMT+8 Compiled by Hongfei Yan (2026 Summer)*  
 https://github.com/GMyhf/2026fall-cs101/blob/main/ADS_problem_list_at_2026fall.md
 
 题解，https://fuynaloft.github.io/sol101/ ✅
@@ -17,6 +17,30 @@ https://github.com/GMyhf/2026fall-cs101/blob/main/ADS_problem_list_at_2026fall.m
 | 日期       | 问题编号与名称                 | 标签                                 | 难度 | 链接                                             |
 | ---------- | ------------------------------ | ------------------------------------ | ---- | ------------------------------------------------ |
 | 12 |       |       | - |          |
+| 1225 | 27141: 完美的爱     | prefix sum, hashing     | Medium | http://cs101.openjudge.cn/practice/27141/          |
+| 1224 | 10065.独特蘑菇      | sliding window    | Medium | https://sunnywhy.com/problem/10065          |
+| 1223 | 1425A. Arena of Greed | games    | 1400 | https://codeforces.com/problemset/problem/1425/A          |
+| 1222 | 29853:小蓝和小桥      | games    | Medium | http://cs101.openjudge.cn/practice/29853/          |
+| 1221 | 04102: 宠物小精灵之收服      | dp      | Tough |  http://cs101.openjudge.cn/practice/04102        |
+| 1220 | 02967:核电站  | dp      | Tough | http://cs101.openjudge.cn/pctbook/T09267          |
+| 1219 | 30370:善良的助教      | implementation      | Medium | http://cs101.openjudge.cn/practice/30370/          |
+| 1218 | 1642.可以到达的最远建筑   | greedy, heap       | Medium | https://leetcode.cn/problems/furthest-building-you-can-reach/        |
+| 1217 | 02431: Expedition      | greedy, heap  | Medium | http://cs101.openjudge.cn/practice/02431          |
+| 1216 | 1202.交换字符串中的元素   | dsu      | Medium | https://leetcode.cn/problems/smallest-string-with-swaps/    |
+| 1215 | 542.01矩阵 | dp, bfs      | Medium | https://leetcode.cn/problems/01-matrix/         |
+| 1214 | 01088:滑雪 | dp      | Medium       | http://cs101.openjudge.cn/pctbook/M01088/ |
+| 1213 | 02802: 小游戏      | bfs similar, Dijkstra      | Tough |  http://cs101.openjudge.cn/practice/02802/        |
+| 1212 | 01664: 放苹果      | dfs, dp   | Medium | http://cs101.openjudge.cn/practice/01664/          |
+| 1211 | 01426:Find The Multiple     | bfs      | Medium | http://cs101.openjudge.cn/practice/01426/          |
+| 1210 | 433.最小基因变化   | bfs    | Medium | https://leetcode.cn/problems/minimum-genetic-mutation/         |
+| 1209 | 909.蛇梯棋  | bfs  | Medium    | https://leetcode.cn/problems/snakes-and-ladders/      |
+| 1208 | 7206: 我是最快的马 | bfs      | Tough | http://cs101.openjudge.cn/pctbook/T07206/         |
+| 1207 | 20106: 走山路      | Dijkstra      | Medium |  http://cs101.openjudge.cn/practice/20106/        |
+| 1206 | 22067: 快速堆猪    | 辅助栈      | Medium |  http://cs101.openjudge.cn/practice/22067/        |
+| 1205 | 2502: Subway   | dijkstra | Tough | http://cs101.openjudge.cn/practice/02502/          |
+| 1204 | 72.编辑距离    | dp       | Medium | https://leetcode.cn/problems/edit-distance/         |
+| 1203 | M08210:河中跳房子| binary search     | Medium | http://cs101.openjudge.cn/pctbook/M08210          |
+| 1202 | M04135:月度开销  | binary search     | Medium | http://cs101.openjudge.cn/pctbook/M04135          |
 | 1201 | 02456: Aggressive cows     | binary search    | Medium | http://cs101.openjudge.cn/practice/02456         |
 | 1130 | 1760.袋子里最少数目的球    | binary search    | Medium | https://leetcode.cn/problems/minimum-limit-of-balls-in-a-bag/          |
 | 1129 | 455A. Boredom | dp | 1500  | https://codeforces.com/problemset/problem/455/A    |
