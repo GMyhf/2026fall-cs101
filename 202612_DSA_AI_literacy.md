@@ -10,6 +10,8 @@ https://github.com/GMyhf/2025fall-cs201/blob/main/AI_literacy.md
 > 2025年秋季数算B的笔试内容与往年不同，因为只有我们一个班，自主出题。内容是构建大语言模型相关。如：附录B 大模型自我检测指南
 >
 > 2025年秋季计概B的人工智能部分，也是这份讲义，但是笔试考到的可能只有AI三大流派、AI的三要素两个小部分。
+>
+> 2026年12月更新：第 2 节补充算力与显存的估算；3.3 节代码改为适配新版 transformers；新增 3.4 节“在自己的机器上运行 Qwen4”；第 4 节代码支持 NVIDIA 显卡并修正学习率调度，补充新机器上的实测结果；第 6 节新增 GPT-2 与 Qwen4 的结构对照。
 
 
 
@@ -48,7 +50,7 @@ https://github.com/GMyhf/2025fall-cs201/blob/main/AI_literacy.md
 
 - **连接主义（Connectionism）**：核心观点是通过模拟人脑神经元网络结构来实现智能，依赖数据驱动学习。主要方法是各种人工神经网络（ANN）和深度学习（如卷积神经网络CNN、循环神经网络RNN、Transformer等）。代表人物包括Geoffrey Hinton、Yann LeCun、Ilya Sutskever、David Rumelhart等。约翰·霍普菲尔德（John Hopfield）与Geoffrey Hinton于2024年获得诺贝尔物理学奖，以表彰他们在神经网络领域的奠基性贡献。连接主义流派引领了近年来AI的主要突破（“强数据、弱规则”）。其代表成果包括最早的单层感知机（Perceptron，1958年）以及1986年Rumelhart等人提出的**误差反向传播算法**（Backpropagation），使多层神经网络得以高效训练。现代连接主义系统在图像识别、语音识别、自然语言处理、自动驾驶等领域均取得了巨大成功，例如Google的AlphaGo和各种视觉模型、OpenAI的GPT系列语言模型等[3]。
 
-- **行为主义（Behaviorism）**：在AI领域常指“机器人行动派”或强化学习思想。其核心思想是智能体通过与环境交互并根据反馈（奖惩）自主学习，无需事先假设内部知识结构。代表人物有罗德尼·布鲁克斯（Rodney Brooks）、李开复等。行为主义AI强调“行动优先”，对现代机器人学和强化学习影响深远。典型应用是基于强化学习的系统，如**AlphaGo/AlphaZero**（通过自我博弈学习围棋策略）和自动驾驶等。行为主义流派下的智能体可视为通过试错和环境反馈来优化决策。
+- **行为主义（Behaviorism）**：在AI领域常指“机器人行动派”或强化学习思想。其核心思想是智能体通过与环境交互并根据反馈（奖惩）自主学习，无需事先假设内部知识结构。代表人物有罗德尼·布鲁克斯（Rodney Brooks）等。行为主义AI强调“行动优先”，对现代机器人学和强化学习影响深远。典型应用是基于强化学习的系统，如**AlphaGo/AlphaZero**（通过自我博弈学习围棋策略）和自动驾驶等。行为主义流派下的智能体可视为通过试错和环境反馈来优化决策。
 
 
 
@@ -58,6 +60,21 @@ https://github.com/GMyhf/2025fall-cs201/blob/main/AI_literacy.md
 
 - **算法（灵魂）**：不同任务类型对应不同算法范式。常见分类包括监督学习（使用标注数据训练模型进行分类或回归）、无监督学习（从无标签数据中挖掘结构，如聚类）、强化学习（使用奖惩机制优化策略）。例如，逻辑回归用于分类（监督学习），KMeans用于聚类（无监督学习）。机器学习和深度学习的算法不断演进，引入了多层神经网络、注意力机制等创新架构。
 - **算力（引擎）**：深度学习模型往往需要巨大的计算资源。GPU/TPU等高性能硬件使得训练大规模神经网络成为可能。以PyTorch为例，我们可以简单检测当前硬件环境中GPU或Apple MPS的可用性。
+
+  ```python
+  import torch
+  print("CUDA:", torch.cuda.is_available(), torch.cuda.device_count())   # NVIDIA 显卡
+  print("MPS:", torch.backends.mps.is_available())                       # Apple 芯片
+  ```
+
+  本讲义的新实验在下面两台机器上完成：
+
+  | 机器 | 处理器 | 能给模型用的内存 | PyTorch 设备名 |
+  | ---- | ------ | ---------------- | -------------- |
+  | 笔记本 MacBook Pro | Apple M4 Max（16 核 CPU，40 核 GPU） | 128GB 统一内存，CPU 和 GPU 共用 | `mps` |
+  | 实验室服务器 | 4 张 RTX 4090 D | 每张卡 48GB 显存，共 192GB；另有 128GB 主机内存 | `cuda` |
+
+  **模型能不能跑，先看装不装得下**：权重占用 ≈ 参数个数 × 每个参数的字节数。350 亿（35B）参数的模型，用 16 位浮点数（2 字节）约 70GB，一张 48GB 的卡放不下；**量化**成 8 位（1 字节）约 35GB，就放得下了。这和整数用 `int` 还是 `char` 存是同一个道理：省空间，代价是损失一点精度。
 - **数据（燃料）**：训练模型需要大量高质量的数据。监督学习尤其依赖标注数据。例如，李飞飞等人在2006年发起的ImageNet计划收集了数千万张图像，并依托众包标注创造了包含1400万张标注图片的大型数据集，大大推动了计算机视觉算法的发展。与此同时，无标签数据也通过自动记录等方式提供了海量信息，可用于无监督学习。总之，算法、算力与数据三者共同构成AI系统的基础。
 
 
@@ -66,6 +83,8 @@ https://github.com/GMyhf/2025fall-cs201/blob/main/AI_literacy.md
 
 - **智能博弈：AlphaGo/AlphaZero**：DeepMind的AlphaGo结合了深度卷积神经网络（CNN）、强化学习和蒙特卡洛树搜索（MCTS），成为首个战胜围棋人类冠军的AI系统。2016年AlphaGo以4:1击败李世石，2017年以3:0战胜柯洁。其强化学习版本AlphaGo Zero无需人类棋谱，从随机对弈中自学，经过数周训练便超越了原版AlphaGo。进一步的AlphaZero甚至能从零开始自学多种棋类（围棋、国际象棋、日本将棋等），展现出超强的策略学习能力。它证明了放弃人类经验、有条件的自我对弈（self-play）学习在某些领域能带来更优解。
 - **自然语言处理：Transformer与GPT**：Transformer模型由Google研究者在2017年提出（著名论文*Attention Is All You Need*），其核心是**自注意力机制**，允许模型并行处理序列并捕捉远距离依赖[4]。Transformer架构广泛应用于大规模自然语言处理和其他领域，催生了众多预训练模型如GPT系列和BERT[4]。GPT（Generative Pre-trained Transformer）是OpenAI推出的一类语言模型，采用巨大的Transformer解码器结构进行无监督预训练后再微调。GPT-3于2020年问世，拥有约1750亿参数[2]，能够生成连贯流畅的文本，支持零样本学习（zero-shot）和少样本学习（few-shot），在翻译、对话、写作等任务中表现优异。**GPT-4**（2023年发布）在GPT-3.5基础上进一步扩展规模和能力，是一个支持文本和图像输入的**多模态大模型**[5] [3]。GPT-4在包括模拟律师资格考试（bar exam）在内的多项专业测试中表现出类人水平（成绩在前10%）[3]。与前代模型相比，GPT-4更加可靠、富有创造力，能够处理更复杂、更长的指令[5]。GPT系列模型被广泛应用于对话机器人、内容生成、编程辅助、教育辅导等场景。
+
+  GPT-4 之后的几年，有三个变化和我们关系最大：一是**先思考再回答**，模型在给出答案前先生成一段推理过程；二是**智能体化**，模型会调用工具、读写文件、运行代码，连续完成多步任务；三是**开放权重**的模型越来越强，可以下载到自己的机器上运行。3.4 节就用开放权重的 Qwen4 来体验。
 
 
 
@@ -2786,7 +2805,7 @@ AI → 游戏: w | a | s | d
 
 ## 3.3 示例：使用预训练模型进行问答
 
-以Hugging Face Transformer为例，下述 `first_qa.py`代码载入本地中文预训练模型进行问答推理：
+以 Hugging Face Transformers 为例，下述 `first_qa.py` 代码载入本地中文预训练模型进行问答推理：
 
 
 
@@ -2865,98 +2884,214 @@ AI → 游戏: w | a | s | d
 
 `first_qa.py`
 
+> 网上的旧教程（包括本讲义的上一版）写的是 `pipeline("question-answering", ...)`。新版 transformers 已经移除了这个任务名（实测 5.27.1 不再支持），所以这里直接加载模型，也更容易看清它在做什么。
+
 ```python
-from transformers import pipeline
+import torch
+from transformers import AutoTokenizer, AutoModelForQuestionAnswering
 
-qa = pipeline(
-    "question-answering",
-    #model="./models/distilbert-base-cased-distilled-squad",
-    model="./models/roberta-chinese-qa",
-    tokenizer="./models/roberta-chinese-qa",
-    framework="pt"  # 显式要求使用 PyTorch
-)
+path = "./models/roberta-chinese-qa"
+tokenizer = AutoTokenizer.from_pretrained(path)
+model = AutoModelForQuestionAnswering.from_pretrained(path)
 
-result = qa(
-    question="谁是人工智能之父？",
-    context="艾伦·图灵是人工智能之父，被誉为计算机科学的奠基人。"
-)
+question = "谁是人工智能之父？"
+context = "艾伦·图灵是人工智能之父，被誉为计算机科学的奠基人。"
 
-print(result)       # 看完整结果
-print(result["answer"])  # 输出应为：艾伦·图灵
+# 问题和上下文拼成一个序列：[CLS] 问题 [SEP] 上下文 [SEP]
+inputs = tokenizer(question, context, return_tensors="pt", return_offsets_mapping=True)
+offsets = inputs.pop("offset_mapping")[0]      # 每个词元对应原文的哪几个字符
+
+with torch.no_grad():
+    out = model(**inputs)
+
+# 模型给每个词元打两个分：像不像答案的开头、像不像答案的结尾
+start = out.start_logits[0].argmax().item()
+end = out.end_logits[0].argmax().item()
+print("词元个数:", inputs["input_ids"].shape[1], " 答案词元:", start, "到", end)
+print("答案:", context[offsets[start][0]:offsets[end][1]])
 ```
 
-上述代码中，指定了本地下载的中文问答模型目录，通过pipeline接口直接进行抽取式问答推理。在真实应用中，可替换为更强大的模型（如GPT-4）并结合语言提示（Prompt）实现更复杂的自然语言任务。
-
-运行结果展示
+运行结果（笔记本，transformers 5.27.1）
 
 ```
-(.venv) [rocky@jensen AI_literacy]$ python first_qa.py 
-Device set to use cpu
-{'score': 0.31832563877105713, 'start': 0, 'end': 5, 'answer': '艾伦·图灵'}
-艾伦·图灵
+词元个数: 38  答案词元: 11 到 15
+答案: 艾伦·图灵
 ```
 
+> **它是怎么“回答”的？**
+>
+> 1. 问题和上下文拼成一个序列，切成 38 个**词元**（token）。
+> 2. 模型给每个词元打两个分：`start_logits` 表示像不像答案的开头，`end_logits` 表示像不像答案的结尾。
+> 3. 各取分数最高的位置（`argmax`，就是“求最大值的下标”），再从原文中截出这一段。
+>
+> 所以它叫**抽取式问答**（extractive QA）：答案只能是原文里的一段。原文没有答案时，这段代码照样会截出一段来，不会说“不知道”。
 
 
-> 用一个本地的中文问答模型，在一段文本里提取问题的答案。
+
+## 3.4 示例：在自己的机器上运行大模型 Qwen4
+
+3.3 节的模型只会从原文里截取答案。Qwen4 这类**生成式**大模型，是一个词元一个词元地把回答“写”出来。
+
+### 3.4.1 认识 Qwen4-35B-A3B
+
+| 项目 | 数值 | 含义 |
+| ---- | ---- | ---- |
+| 总参数 | 35B（350 亿） | 另有 20B 的 n-gram 嵌入表和 2B 的 MTP 模块 |
+| 每步激活的参数 | 3B | 名字里的 A3B，A 指 activated |
+| 层数 | 40 | |
+| 专家数 | 256 选 8，另加 1 个共享专家 | 混合专家（MoE） |
+| 上下文长度 | 1,048,576 个词元 | 约一百万 |
+| 许可证 | Apache 2.0 | 权重可以下载 |
+
+（数据来自模型说明页 [8]）
+
+**混合专家**（Mixture of Experts, MoE）：每层有 256 个小网络，处理每个词元时只挑 8 个来算。打个比方，医院有 256 位医生，每位病人只挂其中 8 个号。医院（内存）必须容得下所有医生，但看一位病人的工作量（计算）只有 8 份。所以它**吃内存，但算得快**，很适合内存大的笔记本。
+
+### 3.4.2 把模型跑起来
+
+两台机器用的推理程序不同，但都提供同一种 HTTP 接口：程序作为**服务器**监听一个端口，我们写的 Python 脚本作为**客户端**发请求。这和 3.2 节 2048 项目里“游戏和 AI 通过 socket 通信”是同一个结构。
+
+**笔记本（llama.cpp，GGUF 格式，8 位量化，权重文件约 59GB）**
+
+```bash
+llama-server \
+  -m  ~/models/qwen4/Qwen4-35B-A3B-Q8_0.gguf \
+  -md ~/models/qwen4/mtp-Qwen4-35B-A3B-Q8_0.gguf --spec-type draft-mtp --spec-draft-n-max 3 \
+  -c 131072 -np 2 \
+  -a qwen4 --api-key-file ~/.qwen4/api_key \
+  --host 127.0.0.1 --port 8080
+```
+
+- `-c` 是上下文长度，`-np` 是同时处理几个请求。
+- 第二个模型（`-md`）是**投机解码**用的“草稿”：先由小模型快速猜几个词元，再由大模型一次性核对，猜对的直接采用，从而提速。
+
+**服务器（vLLM，FP8 量化，一张 4090 D 就能装下）**
+
+```bash
+CUDA_VISIBLE_DEVICES=0 vllm serve Qwen/Qwen4-35B-A3B-FP8 \
+  --served-model-name qwen4 --trust-remote-code \
+  --max-model-len 163840 --kv-cache-dtype fp8 --language-model-only \
+  --reasoning-parser qwen4 \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":3}' \
+  --gpu-memory-utilization 0.95 \
+  --host 127.0.0.1 --port 18001 --api-key "$(cat api_key)"
+```
+
+- 显存里放的是 35B 主体，8 位量化后实测占 36.3 GiB，和第 2 节的估算吻合；20B 的 n-gram 嵌入表放在主机内存里，不占显存。剩下的显存用来缓存上下文（KV 缓存）。
+- 2026 年 12 月 11 日测试时，vLLM 正式版 0.35.0 还不认识 Qwen4，用的是每日构建的预览版。
+
+> **没有这样的机器怎么办？** 课上的代码只依赖接口，可以换成任何兼容的服务；也可以在自己的电脑上用 Ollama 等工具运行更小的模型，按“参数个数 × 字节数”先估一下内存。第 6 节的 `next_token.py` 用的是 0.8B 的小模型，普通笔记本的 CPU 就能跑。
 >
-> 1. 引入 Hugging Face 的 `pipeline`
->
-> ```python
->from transformers import pipeline
-> ```
-> 
-> 这是 Hugging Face `transformers` 提供的简洁 API，用于快速构建 NLP 任务管道，例如文本分类、问答、翻译等。
->
-> 
->
-> 2. 构造问答任务的 pipeline（使用本地模型）
->
-> ```python
->qa = pipeline(
->  "question-answering",
->  #model="./distilbert-base-cased-distilled-squad",
->     model="./roberta-chinese-qa",      # 使用本地中文模型目录
->     framework="pt"                     # 强制使用 PyTorch
->    )
-> ```
-> 
-> 参数说明：
->
-> | 参数                           | 含义                                                         |
->| ------------------------------ | ------------------------------------------------------------ |
-> | `"question-answering"`         | 指定任务类型是抽取式问答（extractive QA）                    |
-> | `model="./roberta-chinese-qa"` | 指向本地下载的模型文件夹，里面包含 `pytorch_model.bin`、`config.json` 等 |
-> | `framework="pt"`               | 显式要求使用 PyTorch，而不是 TensorFlow，防止意外加载 TF 模型引发错误 |
-> 
-> `tokenizer` 会自动从模型目录中加载，无需单独指定。
->
-> ------
->
-> 3. 运行问答推理
->
-> ```python
->result = qa(
->  question="谁是人工智能之父？",
->  context="艾伦·图灵是人工智能之父，被誉为计算机科学的奠基人。"
->    )
-> ```
-> 
-> 说明：
->
-> - 输入的 `question` 是用户要问的问题；
->- `context` 是包含答案的上下文文本（模型会在里面查找答案）；
-> - 返回的是一个包含 **预测答案位置、内容、置信度** 的字典结构。
-> 
-> 
->
-> 🛠 常见补充建议：
->
-> - **更复杂 context**：你可以给它更多段落，它会找最有可能的答案；
->
-> - **中文精度提高**：你可以尝试 `hfl/chinese-roberta-wwm-ext-large` 之类的模型；
->
-> 
+> **安全提醒**：只监听 `127.0.0.1`（本机）并设置 API Key。密钥放在文件或环境变量里，不要写进代码，更不要提交到 GitHub。
+
+### 3.4.3 用 Python 调用
+
+```bash
+pip install openai
+export QWEN4_BASE_URL=http://127.0.0.1:8080/v1
+export QWEN4_API_KEY=$(cat ~/.qwen4/api_key)
+```
+
+`ask_qwen4.py`
+
+```python
+import os, sys, time
+from openai import OpenAI
+
+# 两台机器接口相同，换机器只改环境变量，代码不用动
+client = OpenAI(base_url=os.environ["QWEN4_BASE_URL"],   # 例如 http://127.0.0.1:8080/v1
+                api_key=os.environ["QWEN4_API_KEY"])
+
+def ask(question, effort="low"):
+    t0 = time.time()
+    r = client.chat.completions.create(
+        model="qwen4",
+        messages=[{"role": "user", "content": question}],
+        reasoning_effort=effort,      # off 不思考 / low 少想 / high 多想（默认）
+        max_tokens=16000)
+    n = r.usage.completion_tokens
+    print(f"[effort={effort}] {n} 个词元，{time.time() - t0:.1f} 秒")
+    return r.choices[0].message.content
+
+if __name__ == "__main__":
+    print(ask(sys.argv[1], *sys.argv[2:3]))
+```
+
+> **常见问题**：程序一直卡住、没有返回，先检查是否开着系统代理。发往本机或内网的请求可能被代理截走，运行前执行 `export NO_PROXY="*"` 即可。
+
+**思考强度**。同一道题（一个班有 37 人，每人至少会 C++ 或 Python 中的一种，会 C++ 的 21 人，会 Python 的 29 人，两种都会的有几人？）在笔记本上的实测，三次都答对（13 人）：
+
+| `reasoning_effort` | 生成的词元数 | 用时 |
+| ------------------ | ------------ | ---- |
+| `off`（不思考） | 163 | 1.0 秒 |
+| `low` | 221 | 1.1 秒 |
+| `high` | 305 | 1.5 秒 |
+
+简单题不思考也能对；难一点的题，差别就出来了，见 3.4.5 节。
+
+### 3.4.4 闭卷、开卷与“不知道”
+
+```
+% python ask_qwen4.py "闫老师2026年秋季《计算概论B》期末机考有几道题？一句话回答。"
+[effort=low] 122 个词元，1.1 秒
+我不知道——这属于具体学校、具体任课教师的内部考试安排，我无法查证（而且2026年秋季的考试尚未举行），建议直接询问闫老师或查看课程通知、教学大纲。
+
+% python ask_qwen4.py "根据这段话回答问题，只写答案。这段话：《计算概论B》期末机考共6题，时长112分钟。问题：机考多长时间？" off
+[effort=off] 5 个词元，0.1 秒
+112分钟
+```
+
+- 第一问是**闭卷**：训练数据里没有，模型无从知道。这次它老实说不知道；换个问法或换个模型，也可能编一个出来，这就是**幻觉**（hallucination）。
+- 第二问是**开卷**：把资料放进提示词，它就能答对。先从资料库里检索出相关段落，再拼进提示词让模型回答，就是**检索增强生成**（RAG）。
+
+再看一个有意思的对比。3.3 节的小模型回答“艾伦·图灵”，因为给它的那段文字就是这么写的。Qwen4 没有参考资料时的回答是：
+
+```
+% python ask_qwen4.py "谁是人工智能之父？用一句话回答。"
+[effort=low] 122 个词元，1.1 秒
+通常被称为"人工智能之父"的是美国计算机科学家约翰·麦卡锡（John McCarthy），他在1956年达特茅斯会议上首次提出了"人工智能"这一术语；不过也有人认为艾伦·图灵因提出图灵机和"图灵测试"而同样配得上这一称号。
+```
+
+两个回答都有道理。**模型的答案取决于你给了它什么材料、怎么问**。
+
+### 3.4.5 让它写程序，然后验证
+
+把第 4 节那道 OJ 题“M29740:神经网络”的题面交给 Qwen4（题中的公式是图片，已改写成文字），要求写出 Python 程序。三种思考强度各问 3 次，每个程序先测两个样例，再和一份独立写的参考程序对拍 150 组随机小数据：
+
+| 思考强度 | 第 1 次 | 第 2 次 | 第 3 次 | 每次用时 |
+| -------- | ------- | ------- | ------- | -------- |
+| `off` | 通过 | **错误**：样例 1 就不对，随机数据只过 66/150 | 通过 | 4～12 秒 |
+| `low` | 通过 | 通过 | 通过 | 14～39 秒 |
+| `high` | 通过 | 通过 | 通过 | 19～29 秒 |
+
+这张表有三点值得注意：
+
+1. **同一个模型、同一道题，每次的输出可以不同**。因为生成时是按概率抽取下一个词元的，见第 6 节。
+2. **错误的程序看起来和正确的一样像模像样**，只有运行才能发现。拿到 AI 写的代码，先跑样例，再用暴力程序对拍，这就是本课一直在练的基本功。
+3. 这里只试了 9 次，小数据对拍也不等于在 OJ 上通过，不能据此下“思考就不会错”的结论。
+
+> 另一个例子：让 Qwen4 看图批改 4 份积分作业，共 16 道小题，和标准评分相比对了 15 道。错的那一道，是学生用错了公式、最后结果却碰巧正确，模型给了满分。换更高的思考强度、换另一个模型（Qwen3.8-27B），都在同一处出错。**让几个 AI 互相检查，不能代替人的核对。**
+
+### 3.4.6 速度：一个人用和一群人用
+
+| 场景 | 生成速度 |
+| ---- | -------- |
+| 笔记本，llama.cpp，单个请求 | 56～73 词元/秒 |
+| 笔记本，换用 Splash 引擎，单个请求 | 160～176 词元/秒 |
+| 一张 4090 D，单个请求 | 约 200 词元/秒 |
+| 一张 4090 D，32 个请求同时来 | 每人约 89 词元/秒，**合计 826** |
+| 四张 4090 D（两张一组，共两组），128 个请求同时来 | **合计约 4,800** |
+
+（2026 年 12 月 4 日至 12 日实测，服务器用 vLLM 预览版，每个请求生成 1024 个词元。）
+
+- **单人使用，笔记本和显卡差距不大；多人同时使用，显卡的优势才显出来**。GPU 擅长把很多请求凑成一批一起算。
+- **排队**：一张卡上 32 个请求同时到，等到第一个字的时间（中位数）从 0.2 秒变成约 14 秒。请求先进先出地排队，正是第 7 周的队列。
+- **换一个程序，同一台笔记本快了两倍多**：硬件没变，变的是算法和实现。
+
+**思考与练习**
+
+1. 用 `ask_qwen4.py`（或任何一个大模型）写一道你做过的作业题，问 3 次，把 3 份代码都提交到 OJ。几次通过？错在哪里？
+2. 一个 70B 参数的模型，16 位和 4 位量化各要多少内存？两台机器分别装得下吗？
 
 
 
@@ -4433,7 +4568,7 @@ MNIST 是计算机视觉领域最经典的基准数据集之一，包含 60,000 
 
    - 优化器：SGD（学习率 0.01，动量 0.9，权重衰减 5e-4）
    - 学习率调度：余弦退火（`CosineAnnealingLR`）
-   - 早停机制：若连续 10 个 epoch 验证损失无显著下降，则提前终止
+   - 早停机制：若连续 10 个 epoch 训练损失无显著下降，则提前终止
 
 4. **评估与可视化**
 
@@ -4470,15 +4605,18 @@ def main():
 
     # 加载 MNIST 数据集
     trainset = torchvision.datasets.MNIST(root='./data', train=True, download=True, transform=transform_train)
-    trainloader = torch.utils.data.DataLoader(trainset, batch_size=128, shuffle=True, num_workers=2, pin_memory=True)
+    trainloader = torch.utils.data.DataLoader(trainset, batch_size=128, shuffle=True, num_workers=8, pin_memory=True,
+                                              persistent_workers=True)  # 加载进程只启动一次，不用每个 epoch 重启
 
     testset = torchvision.datasets.MNIST(root='./data', train=False, download=True, transform=transform_test)
-    testloader = torch.utils.data.DataLoader(testset, batch_size=100, shuffle=False, num_workers=2, pin_memory=True)
+    testloader = torch.utils.data.DataLoader(testset, batch_size=100, shuffle=False, num_workers=8, pin_memory=True)
 
     classes = [str(i) for i in range(10)]  # MNIST 类别是 0 到 9
 
     # 2. 设置设备和模型
-    device = torch.device("mps" if torch.backends.mps.is_available() else "cpu")
+    # 依次尝试：NVIDIA 显卡（CUDA）→ Apple 芯片（MPS）→ CPU
+    device = torch.device("cuda" if torch.cuda.is_available()
+                          else "mps" if torch.backends.mps.is_available() else "cpu")
     print("Using device:", device)
 
     # 加载预定义的 ResNet18 并修改输入层和输出层
@@ -4500,7 +4638,7 @@ def main():
 
     start_time = time.time()
     print("Starting training with early stopping...")
-    for epoch in range(800):  # 可适当增大 epoch
+    for epoch in range(100):  # 与 CosineAnnealingLR 的 T_max=100 一致
         net.train()
         epoch_loss = 0.0
         for i, data in enumerate(trainloader, 0):
@@ -4516,6 +4654,8 @@ def main():
             epoch_loss += loss.item()
             if i % 100 == 99:
                 print(f"[{epoch + 1}, {i + 1:5d}] loss: {loss.item():.3f}")
+
+        scheduler.step()  # 每个 epoch 结束后调一次，学习率才会真的按余弦曲线下降
 
         avg_loss = epoch_loss / len(trainloader)
         print(f"[{epoch+1}] Avg Loss: {avg_loss:.3f}")
@@ -4641,6 +4781,8 @@ if __name__ == "__main__":
 > ```bash
 > CUDA_VISIBLE_DEVICES="" python mnist_resnet18.py
 > ```
+>
+> 这个环境变量只对 NVIDIA 显卡有效。在 Mac 上要强制用 CPU，把代码里的 `device` 改成 `torch.device("cpu")`。
 
 
 
@@ -4653,6 +4795,17 @@ if __name__ == "__main__":
 
 
 ### 实验结果
+
+#### 2026年12月更新：在 M4 Max 和 4090 D 上运行
+
+| 机器 | 设备 | 训练轮数 | 训练耗时 | 平均每轮 | 测试准确率 |
+| ---- | ---- | -------- | -------- | -------- | ---------- |
+| MacBook Pro（M4 Max，128GB） | `mps` | 87 | 11.44 分钟 | 7.9 秒 | 99.61% |
+| 服务器（用 1 张 RTX 4090 D） | `cuda` | 39 | 6.55 分钟 | 10.1 秒 | 99.19% |
+
+两边都由早停机制自动结束。代码没有固定随机种子，所以轮数和准确率每次都会有些出入，0.4 个百分点的差别不能说明哪台机器“更准”。
+
+> 下面几份是 2025 年的运行记录。当时的代码没有调用 `scheduler.step()`，学习率始终是 0.01，数据加载的设置也不同，耗时不能和上表直接比较。
 
 #### 在16GB内存的 Mac mini 运行
 
@@ -5013,6 +5166,8 @@ clab虚拟机需要登录网关，能访问外网，因为要下载数据
 
 最终在 Mac Studio（M1 Ultra）与 Clab 云服务器上均实现了 **>83.5%** 的测试准确率，成功超越基础 CNN 基线。
 
+> 2026年12月更新：修正学习率调度后提高到 **85.7%**；再按 32×32 小图改一下网络的开头，达到 **93.2%**。见“实验结果”。
+
 
 
 ### 数据集简介：CIFAR-10
@@ -5090,16 +5245,19 @@ def main():
     ])
 
     trainset = torchvision.datasets.CIFAR10(root='./data', train=True, download=True, transform=transform_train)
-    trainloader = torch.utils.data.DataLoader(trainset, batch_size=128, shuffle=True, num_workers=2, pin_memory=True)
+    trainloader = torch.utils.data.DataLoader(trainset, batch_size=128, shuffle=True, num_workers=8, pin_memory=True,
+                                              persistent_workers=True)  # 加载进程只启动一次，不用每个 epoch 重启
 
     testset = torchvision.datasets.CIFAR10(root='./data', train=False, download=True, transform=transform_test)
-    testloader = torch.utils.data.DataLoader(testset, batch_size=100, shuffle=False, num_workers=2, pin_memory=True)
+    testloader = torch.utils.data.DataLoader(testset, batch_size=100, shuffle=False, num_workers=8, pin_memory=True)
 
     classes = ('plane', 'car', 'bird', 'cat', 'deer',
                'dog', 'frog', 'horse', 'ship', 'truck')
 
     # === 2. 模型与训练配置 ===
-    device = torch.device("mps" if torch.backends.mps.is_available() else "cpu")
+    # 依次尝试：NVIDIA 显卡（CUDA）→ Apple 芯片（MPS）→ CPU
+    device = torch.device("cuda" if torch.cuda.is_available()
+                          else "mps" if torch.backends.mps.is_available() else "cpu")
     print("Using device:", device)
 
     # 加载预定义的 ResNet18 并修改输出层
@@ -5119,7 +5277,7 @@ def main():
 
     start_time = time.time()
     print("Starting training with early stopping...")
-    for epoch in range(800):  # 可适当增大 epoch
+    for epoch in range(100):  # 与 CosineAnnealingLR 的 T_max=100 一致
         net.train()
         epoch_loss = 0.0
         for i, data in enumerate(trainloader, 0):
@@ -5135,6 +5293,8 @@ def main():
             epoch_loss += loss.item()
             if i % 100 == 99:
                 print(f"[{epoch + 1}, {i + 1:5d}] loss: {loss.item():.3f}")
+
+        scheduler.step()  # 每个 epoch 结束后调一次，学习率才会真的按余弦曲线下降
 
         avg_loss = epoch_loss / len(trainloader)
         print(f"[{epoch+1}] Avg Loss: {avg_loss:.3f}")
@@ -5238,6 +5398,38 @@ if __name__ == "__main__":
 
 
 ### 实验结果
+
+#### 2026年12月更新：修一行代码，改两行网络
+
+整理讲义时发现，旧代码创建了余弦学习率调度器，却**从没调用 `scheduler.step()`**，学习率一直是 0.01。程序不报错，准确率也还说得过去，所以一直没被发现。上面的代码已经改正。在 4090 D 上做了三组对照：
+
+| 版本 | 训练轮数 | 训练耗时 | 测试准确率 | 最弱的一类（cat） |
+| ---- | -------- | -------- | ---------- | ----------------- |
+| A. 旧代码：学习率不变，靠早停结束 | 259 | 39.03 分钟 | 82.93% | 58.10% |
+| B. 上面的代码：学习率按余弦下降 | 100 | 14.99 分钟 | 85.68% | 73.30% |
+| C. 在 B 的基础上改网络开头 | 100 | 15.24 分钟 | **93.19%** | 86.70% |
+
+**C 改了什么？** ResNet18 是为 224×224 的大图设计的，开头的 7×7 卷积（步长 2）和最大池化会把边长缩小到 1/4。CIFAR-10 的图只有 32×32，一上来就缩成 8×8，细节丢了大半。在 `net.to(device)` 之前加两行，让开头不再缩小：
+
+```python
+net.conv1 = nn.Conv2d(3, 64, kernel_size=3, stride=1, padding=1, bias=False)
+net.maxpool = nn.Identity()      # 去掉池化
+```
+
+**同一份代码（版本 B）在两台机器上**
+
+| 机器 | 训练耗时（100 轮） | 测试准确率 |
+| ---- | ------------------ | ---------- |
+| MacBook Pro（M4 Max） | 11.54 分钟 | 85.53% |
+| 服务器（1 张 4090 D） | 14.99 分钟 | 85.68% |
+
+显卡反而慢一些？因为这里**瓶颈不在显卡，在 CPU 准备数据**：裁剪、旋转、调色都由 CPU 完成，服务器的 CPU 较老，显卡经常在等。（当时服务器上还同时跑着另外几组训练，也会争用 CPU。）
+
+代码里的 `persistent_workers=True` 也是为此加的。在服务器上只测数据加载（8 个进程），不加时每轮都要重新启动加载进程，一轮 42 秒；加上以后，从第二轮起每轮只要 6.7 秒。**优化之前先测量，找到真正慢的地方**，这和分析算法复杂度时先找最内层循环是一个道理。
+
+> 每组只跑了一次，且没有固定随机种子，1 个百分点以内的差别不必当真。
+
+> 下面两份是 2025 年用旧代码（版本 A）得到的记录。
 
 #### 在 Apple M1 Ultra (Mac Studio, 64GB RAM)
 
@@ -5571,9 +5763,11 @@ if __name__ == "__main__":
 | 方法                          | 准确率     | 是否超越 82%？ |
 | ----------------------------- | ---------- | -------------- |
 | 原始简易 CNN                  | 76.77%     | ❌              |
-| **本项目（ResNet18 + 增强）** | **83.57%** | ✅              |
+| 本项目旧代码（ResNet18 + 增强） | 83.57%   | ✅              |
+| 修正学习率调度                | 85.68%     | ✅              |
+| **再改网络开头（适配小图）**  | **93.19%** | ✅              |
 | cuda-convnet（无增强）        | 82%        | —              |
-| cuda-convnet（有增强）        | 89%        | ⚠️ 仍有差距     |
+| cuda-convnet（有增强）        | 89%        | ✅              |
 
 > 下一步可尝试：MixUp、Cutout、Label Smoothing、更大模型（如 ResNet50）、迁移学习等。
 
@@ -5705,7 +5899,7 @@ tiny-imagenet-200/
 
 #### 3.1 环境与硬件
 
-- **设备**：Mac Studio (Apple M1 Ultra, 64GB 统一内存)
+- **设备**：Mac Studio (Apple M1 Ultra, 64GB 统一内存)；2026年12月又在 1 张 RTX 4090 D 上重跑
 - **PyTorch 后端**：MPS（Metal Performance Shaders）
 - **关键限制**：MPS **不支持 float64**，需显式使用 `.float()`
 
@@ -5804,7 +5998,7 @@ def main():
     }
 
     # Tiny ImageNet 数据路径
-    data_dir = '/Users/hfyan/data/tiny-imagenet-200'
+    data_dir = os.path.expanduser('~/data/tiny-imagenet-200')
     image_datasets = {x: datasets.ImageFolder(os.path.join(data_dir, x),
                                                 data_transforms[x])
                       for x in ['train', 'val']}
@@ -5819,14 +6013,10 @@ def main():
     dataset_sizes = {x: len(image_datasets[x]) for x in ['train', 'val']}
     class_names = image_datasets['train'].classes
 
-    #device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
-    # 使用 MPS 作为 GPU 后端（适用于 Apple Silicon）
-    if torch.backends.mps.is_available():
-        device = torch.device("mps")
-        print("Using MPS device for GPU acceleration")
-    else:
-        device = torch.device("cpu")
-        print("MPS device not available, using CPU")
+    # 依次尝试：NVIDIA 显卡（CUDA）→ Apple 芯片（MPS）→ CPU
+    device = torch.device("cuda" if torch.cuda.is_available()
+                          else "mps" if torch.backends.mps.is_available() else "cpu")
+    print("Using device:", device)
 
     #2. 构建模型（使用预训练 ResNet50）
     # 这里我们加载预训练的 ResNet50 模型，并修改最后的全连接层以适应Tiny ImageNet的类别数（200类）
@@ -6019,6 +6209,8 @@ Model saved as tiny_imagenet_resnet50_epoch25.pth
 
 跑了4小时30分钟。
 
+> **2026年12月更新**：同样训练 25 轮，用 1 张 RTX 4090 D 只要约 **66 分钟**，最佳验证准确率 **80.42%**，和上面的 80.14% 基本一致。这里的图像是 224×224，网络也更深，计算量大，抽查时显卡利用率是 100%，优势就显出来了。可以和 4.4 节对照：**任务越大，显卡越划算**。
+
 <img src="https://raw.githubusercontent.com/GMyhf/img/main/img/image-20250224171542842.png" alt="image-20250224171542842" style="zoom:50%;" />
 
 
@@ -6100,22 +6292,19 @@ data_transforms = {
 
 # 确保子进程安全启动
 if __name__ == '__main__':
-    data_dir = '/Users/hfyan/data/tiny-imagenet-200'
+    data_dir = os.path.expanduser('~/data/tiny-imagenet-200')
     val_dir = os.path.join(data_dir, 'val')
     val_dataset = datasets.ImageFolder(val_dir, data_transforms['val'])
     val_loader = torch.utils.data.DataLoader(val_dataset, batch_size=64,
                                              shuffle=False, num_workers=4)
 
     # 选择设备
-    if torch.backends.mps.is_available():
-        device = torch.device("mps")
-        print("Using MPS device for GPU acceleration")
-    else:
-        device = torch.device("cpu")
-        print("MPS device not available, using CPU")
+    device = torch.device("cuda" if torch.cuda.is_available()
+                          else "mps" if torch.backends.mps.is_available() else "cpu")
+    print("Using device:", device)
 
     # 加载模型
-    model_ft = models.resnet50(pretrained=False)
+    model_ft = models.resnet50(weights=None)
     num_ftrs = model_ft.fc.in_features
     model_ft.fc = nn.Linear(num_ftrs, len(val_dataset.classes))
     model_ft = model_ft.to(device)
@@ -6181,8 +6370,8 @@ if __name__ == '__main__':
 | 指标      | ImageNet (ResNet50)           | Tiny ImageNet (本实验)   |
 | --------- | ----------------------------- | ------------------------ |
 | Top-1 Acc | ~76.5%（原始）→ 84%（优化后） | **80.14%**               |
-| 训练时间  | 数天（8×V100）                | **4.5 小时**（M1 Ultra） |
-| 显存需求  | >16 GB                        | <8 GB（batch=128）       |
+| 训练时间  | 数天（8×V100）                | 4.5 小时（M1 Ultra）；**66 分钟**（4090 D） |
+| 显存需求  | >16 GB                        | 约 13 GB（batch=128，4090 D 实测） |
 
 ------
 
@@ -6269,6 +6458,75 @@ https://github.com/GMyhf/2025fall-cs201/tree/main/LLM
 附录B《大模型自我检测指南》（Test Yourself On Build a Large Language.pdf）的结构与《从零构建大语言模型》完全对应，聚焦于各章节的核心概念。可以通过多项选择题、代码与关键概念相关问题，以及需要深入思考的开放式问答题来检验自己的理解。所有题目均附有答案。
 
 无论你当前的知识水平如何，指南都能以不同方式助你一臂之力：在阅读完某一章后使用它，可巩固所学内容；而在阅读前先浏览它，同样大有裨益——通过预先测试核心概念及其相互关系，你能更轻松地理解章节内容，并为吸收新知识做好准备。
+
+
+
+## 6.1 大模型在做什么：预测下一个词元
+
+大语言模型每一步只做一件事：根据前面的文字，给词表里的每个词元打分，换算成概率，再从中抽取一个接在后面，如此循环。下面用 0.8B 的小模型直接看这些概率。
+
+`next_token.py`
+
+```python
+import torch
+from transformers import AutoTokenizer, AutoModelForCausalLM
+
+name = "Qwen/Qwen3.5-0.8B"             # 0.8B 参数，普通笔记本的 CPU 就能跑
+tokenizer = AutoTokenizer.from_pretrained(name)
+model = AutoModelForCausalLM.from_pretrained(name, dtype=torch.float32)
+
+for text in ["中国的首都是", "床前明月光，疑是地上", "今天天气真"]:
+    ids = tokenizer(text, return_tensors="pt").input_ids
+    with torch.no_grad():
+        logits = model(ids).logits[0, -1]      # 最后一个位置：对“下一个词元”的打分
+    print(f"\n{text} ___   （词表共 {logits.numel()} 个候选）")
+    for T in (1.0, 0.5):                       # 温度越低，分布越集中
+        probs = torch.softmax(logits / T, dim=-1)
+        p, i = probs.topk(4)
+        print(f"  T={T}:", "  ".join(f"{tokenizer.decode(j)!r} {q:.1%}" for q, j in zip(p.tolist(), i.tolist())))
+```
+
+运行结果（只用 CPU）
+
+```
+中国的首都是 ___   （词表共 248320 个候选）
+  T=1.0: '哪个' 18.6%  '北京' 18.6%  '哪里' 6.9%  '____' 5.4%
+  T=0.5: '哪个' 42.2%  '北京' 42.1%  '哪里' 5.8%  '____' 3.6%
+
+床前明月光，疑是地上 ___   （词表共 248320 个候选）
+  T=1.0: '霜' 97.8%  '月' 0.4%  '月光' 0.2%  '萤' 0.1%
+  T=0.5: '霜' 100.0%  '月' 0.0%  '月光' 0.0%  '萤' 0.0%
+
+今天天气真 ___   （词表共 248320 个候选）
+  T=1.0: '不错' 26.4%  '棒' 8.1%  '热' 7.7%  '好看' 7.1%
+  T=0.5: '不错' 68.7%  '棒' 6.4%  '热' 5.8%  '好看' 5.0%
+```
+
+- 背过的诗，答案几乎唯一；“今天天气真”后面则有很多合理的接法。
+- “中国的首都是”后面，“哪个”和“北京”概率差不多。因为训练文本里既有陈述句，也有“中国的首都是哪个城市？”这样的考题。**模型学的是文字怎么接，不是在查事实**，这是幻觉的根源之一。
+- **温度**（temperature）$T$ 越低，概率越集中，输出越稳定；越高则越多样。对应附录 B 的 5.3 节。
+
+
+
+## 6.2 从 GPT-2 到 Qwen4：书上的知识过时了吗？
+
+书里从零实现的是 GPT-2（2019 年）。把它和 2026 年的 Qwen4-35B-A3B 放在一起比较：
+
+| 部件 | GPT-2 small（书中实现） | Qwen4-35B-A3B | 附录 B 对应 |
+| ---- | ----------------------- | ------------- | ----------- |
+| 参数量 | 1.24 亿 | 350 亿，每步激活 30 亿 | 4.1 |
+| 词表大小 | 50,257（BPE） | 248,320（BPE） | 2.5 |
+| 向量维度 | 768 | 2,048 | 2.7 |
+| 层数 | 12 | 40 | 4.6 |
+| 上下文长度 | 1,024 | 1,048,576 | 2.6 |
+| 位置信息 | 可学习的位置嵌入 | 旋转位置编码（RoPE） | 2.8 |
+| 注意力 | 每层都是标准多头注意力 | 每 4 层中，3 层线性注意力、1 层稀疏注意力 | 3.6 |
+| 前馈网络 | 一个两层全连接网络 | 混合专家，256 选 8 | 4.3 |
+| 训练目标 | 预测下一个词元 | 仍以预测下一个词元为基础，再经过后训练 | 5、7 |
+
+**骨架没有变**：词元 → 向量 → 一层层的“注意力 + 前馈网络 + 残差连接” → 下一个词元的概率。学懂 GPT-2，再看新模型就是在认识替换了哪些零件。
+
+变化最大的是注意力，原因可以用本课的**复杂度分析**来解释。标准注意力要让每个词元和前面所有词元两两比较，处理 $n$ 个词元需要 $O(n^2)$ 次比较。$n=1024$ 时约一百万次，$n$ 到一百万时就是一万亿次。线性注意力用一个固定大小的“记忆”逐步更新，降到 $O(n)$。实测两张 4090 D 读入约 99 万个词元，用了两分多钟，藏在其中的 3 条口令全部找到。
 
 
 
@@ -10311,6 +10569,8 @@ Fill the table with the column mappings:
 
   Other LLMs, such as the 3.8-billion-parameter phi3 model or the larger 70-billion-parameter Llama 3 model, can be used with Ollama. The choice of model depends on the available computational resources and the desired level of performance.
 
+  > 补充：书中的 Llama 3、phi3 是 2024 年的模型。现在可以换成 3.4 节的 Qwen4，用 `ask_qwen4.py` 里的 `ask()` 代替书中的 `query_model`，其余思路不变。
+
 4. How can the generate_model_scores function be used to assess the performance of a fine-tuned model?
 
   The generate_model_scores function iterates through a set of test data, sending prompts to the LLM to evaluate each model response. It then calculates the average score across all responses, providing a quantitative measure of the model's performance.
@@ -10365,3 +10625,7 @@ https://openai.com/index/gpt-4-research/
 Build a Large Language Model (From Scratch) (Sebastian Raschka) 
 
 [7] Test Yourself On Build a Large Language.pdf
+
+[8] Qwen4-35B-A3B-FP8 模型说明页
+
+https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8
