@@ -1,263 +1,351 @@
 {
   "voice": "zh-CN-YunyangNeural",
   "rate": "+0%",
-  "total": "20:28",
-  "source_pptx_sha256": "dbc172e9d98f8a5c7ee0c4c225400bb02f20fc8784331ada25c935186efd5f3f",
-  "source_script_sha256": "a6f0de12459dc16e83ba0861a799f54cd721e5a200e001ffd6a0487002efc5b1",
+  "total": "28:10",
+  "source_pptx_sha256": "562aef9fd66b04f26eb1d3d577f843d802cbd059a022155cb5a16a218444489e",
+  "source_script_sha256": "544c7c9f6dc0485f77665f167f35c47aaf6501edd053f2c7fba056b2bd78450b",
   "sections": [
     {
       "page": 1,
       "title": "封面",
       "start": "00:00",
-      "end": "00:29",
-      "seconds": 28.9,
-      "chars": 143
+      "end": "00:36",
+      "seconds": 36.2,
+      "chars": 186
     },
     {
       "page": 2,
       "title": "本周要回答三个问题",
-      "start": "00:29",
-      "end": "01:18",
-      "seconds": 49.2,
-      "chars": 242
+      "start": "00:36",
+      "end": "01:23",
+      "seconds": 47.2,
+      "chars": 231
     },
     {
       "page": 3,
       "title": "内容地图",
-      "start": "01:18",
-      "end": "01:55",
-      "seconds": 37.0,
-      "chars": 175
+      "start": "01:23",
+      "end": "02:09",
+      "seconds": 45.2,
+      "chars": 218
     },
     {
       "page": 4,
       "title": "Part 1　AI 素养",
-      "start": "01:55",
-      "end": "02:03",
+      "start": "02:09",
+      "end": "02:17",
       "seconds": 8.1,
       "chars": 35
     },
     {
       "page": 5,
       "title": "大语言模型在做什么",
-      "start": "02:03",
-      "end": "02:43",
-      "seconds": 39.6,
-      "chars": 215
+      "start": "02:17",
+      "end": "03:12",
+      "seconds": 55.0,
+      "chars": 293
     },
     {
       "page": 6,
       "title": "（1）分词 Tokenization",
-      "start": "02:43",
-      "end": "03:18",
+      "start": "03:12",
+      "end": "03:47",
       "seconds": 35.3,
       "chars": 197
     },
     {
       "page": 7,
       "title": "（2）词向量 Embedding",
-      "start": "03:18",
-      "end": "04:02",
+      "start": "03:47",
+      "end": "04:31",
       "seconds": 43.9,
       "chars": 236
     },
     {
       "page": 8,
       "title": "（3）注意力 Attention：概念",
-      "start": "04:02",
-      "end": "04:45",
+      "start": "04:31",
+      "end": "05:14",
       "seconds": 42.9,
       "chars": 260
     },
     {
       "page": 9,
       "title": "（3）注意力 Attention：最小实现",
-      "start": "04:45",
-      "end": "05:25",
+      "start": "05:14",
+      "end": "05:54",
       "seconds": 40.2,
       "chars": 236
     },
     {
       "page": 10,
       "title": "（4）训练与对齐",
-      "start": "05:25",
-      "end": "05:51",
+      "start": "05:54",
+      "end": "06:19",
       "seconds": 25.4,
       "chars": 122
     },
     {
       "page": 11,
       "title": "幻觉：为什么它会编",
-      "start": "05:51",
-      "end": "06:43",
+      "start": "06:19",
+      "end": "07:12",
       "seconds": 52.9,
       "chars": 277
     },
     {
       "page": 12,
       "title": "自检方法",
-      "start": "06:43",
-      "end": "07:08",
+      "start": "07:12",
+      "end": "07:37",
       "seconds": 24.5,
       "chars": 110
     },
     {
       "page": 13,
       "title": "提示词：有效的结构",
-      "start": "07:08",
-      "end": "07:52",
+      "start": "07:37",
+      "end": "08:21",
       "seconds": 44.0,
       "chars": 228
     },
     {
       "page": 14,
       "title": "AI 辅助编程：能与不能",
-      "start": "07:52",
-      "end": "08:44",
+      "start": "08:21",
+      "end": "09:12",
       "seconds": 51.6,
       "chars": 266
     },
     {
       "page": 15,
       "title": "学术诚信",
-      "start": "08:44",
-      "end": "09:15",
+      "start": "09:12",
+      "end": "09:43",
       "seconds": 31.1,
       "chars": 151
     },
     {
       "page": 16,
-      "title": "Part 2　12 月月考讲评",
-      "start": "09:15",
-      "end": "09:28",
-      "seconds": 13.0,
-      "chars": 56
+      "title": "Part 2　12 月两场考试讲评",
+      "start": "09:43",
+      "end": "09:59",
+      "seconds": 16.0,
+      "chars": 75
     },
     {
       "page": 17,
-      "title": "一套样卷，六个难度台阶",
-      "start": "09:28",
-      "end": "10:16",
-      "seconds": 48.1,
-      "chars": 243
+      "title": "两场练兵，同一规格",
+      "start": "09:59",
+      "end": "10:43",
+      "seconds": 43.3,
+      "chars": 216
     },
     {
       "page": 18,
-      "title": "T1 E29945 神秘数字的宇宙旅行",
-      "start": "10:16",
-      "end": "10:57",
-      "seconds": 41.6,
-      "chars": 219
+      "title": "六题的难度台阶",
+      "start": "10:43",
+      "end": "11:15",
+      "seconds": 32.1,
+      "chars": 139
     },
     {
       "page": 19,
-      "title": "T2 E29946 删数问题",
-      "start": "10:57",
-      "end": "11:40",
-      "seconds": 42.9,
-      "chars": 203
+      "title": "T1 E28699 买水果",
+      "start": "11:15",
+      "end": "11:51",
+      "seconds": 36.1,
+      "chars": 164
     },
     {
       "page": 20,
-      "title": "T3 E30091 缺德的图书馆管理员",
-      "start": "11:40",
-      "end": "12:29",
-      "seconds": 48.7,
-      "chars": 230
+      "title": "T2 E30085 纪念品分组",
+      "start": "11:51",
+      "end": "12:27",
+      "seconds": 36.5,
+      "chars": 173
     },
     {
       "page": 21,
-      "title": "T4 M27371 Playfair密码",
-      "start": "12:29",
-      "end": "13:19",
-      "seconds": 50.2,
-      "chars": 264
+      "title": "T3 M30442 上课赶时间",
+      "start": "12:27",
+      "end": "13:02",
+      "seconds": 34.8,
+      "chars": 162
     },
     {
       "page": 22,
-      "title": "T5 T30201 旅行售货商问题",
-      "start": "13:19",
-      "end": "14:06",
-      "seconds": 47.1,
-      "chars": 245
+      "title": "T4 M28970 预测赢家",
+      "start": "13:02",
+      "end": "13:57",
+      "seconds": 54.8,
+      "chars": 273
     },
     {
       "page": 23,
-      "title": "T6 T30204 小P的LLM推理加速",
-      "start": "14:06",
-      "end": "14:55",
-      "seconds": 49.2,
-      "chars": 266
+      "title": "T5 M30220 星际贸易航线",
+      "start": "13:57",
+      "end": "14:44",
+      "seconds": 46.8,
+      "chars": 235
     },
     {
       "page": 24,
+      "title": "T6 T27307 大佬相助",
+      "start": "14:44",
+      "end": "15:31",
+      "seconds": 47.5,
+      "chars": 262
+    },
+    {
+      "page": 25,
+      "title": "六道老题，六个模板",
+      "start": "15:31",
+      "end": "16:03",
+      "seconds": 32.0,
+      "chars": 152
+    },
+    {
+      "page": 26,
+      "title": "模考 1 M01088 滑雪",
+      "start": "16:03",
+      "end": "16:41",
+      "seconds": 37.8,
+      "chars": 185
+    },
+    {
+      "page": 27,
+      "title": "模考 2 M05444 堆栈基本操作",
+      "start": "16:41",
+      "end": "17:18",
+      "seconds": 36.8,
+      "chars": 177
+    },
+    {
+      "page": 28,
+      "title": "模考 3 M05472 求逆序对数",
+      "start": "17:18",
+      "end": "17:50",
+      "seconds": 32.3,
+      "chars": 159
+    },
+    {
+      "page": 29,
+      "title": "模考 4 M18250 冰阔落 I",
+      "start": "17:50",
+      "end": "18:21",
+      "seconds": 31.1,
+      "chars": 158
+    },
+    {
+      "page": 30,
+      "title": "模考 5 M21509 序列的中位数",
+      "start": "18:21",
+      "end": "18:56",
+      "seconds": 35.1,
+      "chars": 194
+    },
+    {
+      "page": 31,
+      "title": "模考 6 T21515 电话线路",
+      "start": "18:56",
+      "end": "19:51",
+      "seconds": 54.2,
+      "chars": 271
+    },
+    {
+      "page": 32,
+      "title": "24 题，四组对照",
+      "start": "19:51",
+      "end": "20:35",
+      "seconds": 43.9,
+      "chars": 225
+    },
+    {
+      "page": 33,
+      "title": "三次答错：算法都对，错一个小地方",
+      "start": "20:35",
+      "end": "21:16",
+      "seconds": 41.4,
+      "chars": 213
+    },
+    {
+      "page": 34,
+      "title": "这对你意味着什么",
+      "start": "21:16",
+      "end": "22:07",
+      "seconds": 51.4,
+      "chars": 252
+    },
+    {
+      "page": 35,
       "title": "Part 3　综合复习清单",
-      "start": "14:55",
-      "end": "15:05",
+      "start": "22:07",
+      "end": "22:16",
       "seconds": 9.1,
       "chars": 36
     },
     {
-      "page": 25,
+      "page": 36,
       "title": "必须能默写的 12 个模板",
-      "start": "15:05",
-      "end": "16:06",
-      "seconds": 61.0,
-      "chars": 287
+      "start": "22:16",
+      "end": "23:37",
+      "seconds": 80.6,
+      "chars": 386
     },
     {
-      "page": 26,
+      "page": 37,
       "title": "高频陷阱清单",
-      "start": "16:06",
-      "end": "16:51",
-      "seconds": 45.2,
-      "chars": 221
+      "start": "23:37",
+      "end": "24:31",
+      "seconds": 54.0,
+      "chars": 266
     },
     {
-      "page": 27,
+      "page": 38,
       "title": "复习节奏建议（本周到机考）",
-      "start": "16:51",
-      "end": "17:27",
+      "start": "24:31",
+      "end": "25:07",
       "seconds": 36.3,
       "chars": 182
     },
     {
-      "page": 28,
+      "page": 39,
       "title": "本周作业",
-      "start": "17:27",
-      "end": "18:08",
-      "seconds": 40.6,
-      "chars": 213
+      "start": "25:07",
+      "end": "25:48",
+      "seconds": 41.0,
+      "chars": 216
     },
     {
-      "page": 29,
+      "page": 40,
       "title": "思考题（1/2）",
-      "start": "18:08",
-      "end": "18:47",
-      "seconds": 39.7,
-      "chars": 206
+      "start": "25:48",
+      "end": "26:23",
+      "seconds": 34.4,
+      "chars": 171
     },
     {
-      "page": 30,
+      "page": 41,
       "title": "思考题（2/2）",
-      "start": "18:47",
-      "end": "19:19",
-      "seconds": 32.1,
-      "chars": 168
+      "start": "26:23",
+      "end": "26:57",
+      "seconds": 34.6,
+      "chars": 170
     },
     {
-      "page": 31,
+      "page": 42,
       "title": "本周小结",
-      "start": "19:19",
-      "end": "20:10",
-      "seconds": 50.9,
-      "chars": 243
+      "start": "26:57",
+      "end": "27:53",
+      "seconds": 55.6,
+      "chars": 266
     },
     {
-      "page": 32,
+      "page": 43,
       "title": "下周预告",
-      "start": "20:10",
-      "end": "20:28",
+      "start": "27:53",
+      "end": "28:10",
       "seconds": 17.5,
       "chars": 84
     }

@@ -1,9 +1,9 @@
 {
   "voice": "zh-CN-YunyangNeural",
   "rate": "+0%",
-  "total": "18:37",
-  "source_pptx_sha256": "d0d2bee93627536659ae000e3df5870163211ccb3ec71ab9a165c95162eed3a9",
-  "source_script_sha256": "817fff154674dbd7f57af1b3dbcbfa941e157e6d678647ae1903d9d20a80d848",
+  "total": "23:56",
+  "source_pptx_sha256": "1287e6a6e813fa9bf59089b7d84e0dd1c70033436495854695e0a6d40a5e9903",
+  "source_script_sha256": "473a607ab2f352a8577193f18b9906498d3da14da06cb0d01a40090a36c3ad79",
   "sections": [
     {
       "page": 1,
@@ -25,223 +25,271 @@
       "page": 3,
       "title": "内容地图",
       "start": "01:21",
-      "end": "01:57",
-      "seconds": 36.1,
-      "chars": 180
+      "end": "02:07",
+      "seconds": 45.9,
+      "chars": 236
     },
     {
       "page": 4,
       "title": "第 1 部分　知识图谱",
-      "start": "01:57",
-      "end": "02:09",
+      "start": "02:07",
+      "end": "02:19",
       "seconds": 12.2,
       "chars": 50
     },
     {
       "page": 5,
       "title": "三元组：知识的最小单位",
-      "start": "02:09",
-      "end": "02:48",
+      "start": "02:19",
+      "end": "02:58",
       "seconds": 39.3,
       "chars": 187
     },
     {
       "page": 6,
       "title": "用 Python 建一个小知识图谱：存储与索引",
-      "start": "02:48",
-      "end": "03:32",
+      "start": "02:58",
+      "end": "03:42",
       "seconds": 43.4,
       "chars": 249
     },
     {
       "page": 7,
       "title": "path：BFS 求最短关系路径",
-      "start": "03:32",
-      "end": "04:06",
+      "start": "03:42",
+      "end": "04:16",
       "seconds": 34.1,
       "chars": 180
     },
     {
       "page": 8,
       "title": "多跳推理：从查表到推理",
-      "start": "04:06",
-      "end": "04:44",
+      "start": "04:16",
+      "end": "04:54",
       "seconds": 38.2,
       "chars": 198
     },
     {
       "page": 9,
       "title": "从知识图谱到 RAG",
-      "start": "04:44",
-      "end": "05:16",
+      "start": "04:54",
+      "end": "05:26",
       "seconds": 31.7,
       "chars": 151
     },
     {
       "page": 10,
       "title": "最简单的检索：词频打分",
-      "start": "05:16",
-      "end": "06:07",
+      "start": "05:26",
+      "end": "06:17",
       "seconds": 51.4,
       "chars": 262
     },
     {
       "page": 11,
+      "title": "闭卷和开卷，差别有多大",
+      "start": "06:17",
+      "end": "06:59",
+      "seconds": 41.7,
+      "chars": 204
+    },
+    {
+      "page": 12,
       "title": "第 2 部分　神经网络",
-      "start": "06:07",
-      "end": "06:20",
+      "start": "06:59",
+      "end": "07:12",
       "seconds": 12.9,
       "chars": 54
     },
     {
-      "page": 12,
+      "page": 13,
       "title": "感知机：一个神经元",
-      "start": "06:20",
-      "end": "07:05",
+      "start": "07:12",
+      "end": "07:57",
       "seconds": 45.5,
       "chars": 221
     },
     {
-      "page": 13,
+      "page": 14,
       "title": "激活函数：为什么必须非线性",
-      "start": "07:05",
-      "end": "07:49",
+      "start": "07:57",
+      "end": "08:41",
       "seconds": 43.8,
       "chars": 219
     },
     {
-      "page": 14,
+      "page": 15,
       "title": "ReLU、Softmax 与 XOR 问题",
-      "start": "07:49",
-      "end": "08:35",
+      "start": "08:41",
+      "end": "09:27",
       "seconds": 45.9,
       "chars": 228
     },
     {
-      "page": 15,
+      "page": 16,
       "title": "XOR：一条直线分不开",
-      "start": "08:35",
-      "end": "09:15",
+      "start": "09:27",
+      "end": "10:07",
       "seconds": 40.0,
       "chars": 189
     },
     {
-      "page": 16,
+      "page": 17,
       "title": "前向传播与损失函数",
-      "start": "09:15",
-      "end": "09:52",
+      "start": "10:07",
+      "end": "10:43",
       "seconds": 36.4,
       "chars": 175
     },
     {
-      "page": 17,
+      "page": 18,
       "title": "梯度下降",
-      "start": "09:52",
-      "end": "10:32",
+      "start": "10:43",
+      "end": "11:24",
       "seconds": 40.6,
       "chars": 201
     },
     {
-      "page": 18,
+      "page": 19,
+      "title": "手算梯度下降，再换个学习率",
+      "start": "11:24",
+      "end": "12:17",
+      "seconds": 53.6,
+      "chars": 249
+    },
+    {
+      "page": 20,
       "title": "反向传播：链式法则",
-      "start": "10:32",
-      "end": "11:11",
+      "start": "12:17",
+      "end": "12:57",
       "seconds": 39.2,
       "chars": 197
     },
     {
-      "page": 19,
+      "page": 21,
       "title": "从零手写一个能学会 XOR 的网络（上）",
-      "start": "11:11",
-      "end": "11:51",
+      "start": "12:57",
+      "end": "13:36",
       "seconds": 39.8,
       "chars": 200
     },
     {
-      "page": 20,
+      "page": 22,
       "title": "从零手写一个能学会 XOR 的网络（下）",
-      "start": "11:51",
-      "end": "12:38",
+      "start": "13:36",
+      "end": "14:23",
       "seconds": 47.0,
       "chars": 236
     },
     {
-      "page": 21,
+      "page": 23,
       "title": "卷积神经网络（CNN）",
-      "start": "12:38",
-      "end": "13:28",
+      "start": "14:23",
+      "end": "15:13",
       "seconds": 49.7,
       "chars": 228
     },
     {
-      "page": 22,
+      "page": 24,
       "title": "从本课到大模型",
-      "start": "13:28",
-      "end": "14:19",
+      "start": "15:13",
+      "end": "16:04",
       "seconds": 50.9,
       "chars": 264
     },
     {
-      "page": 23,
+      "page": 25,
+      "title": "学得好不好，要看没见过的数据",
+      "start": "16:04",
+      "end": "16:54",
+      "seconds": 50.0,
+      "chars": 252
+    },
+    {
+      "page": 26,
+      "title": "在自己的机器上运行大模型",
+      "start": "16:54",
+      "end": "17:55",
+      "seconds": 61.0,
+      "chars": 306
+    },
+    {
+      "page": 27,
       "title": "第 3 部分　AI 与算法的关系",
-      "start": "14:19",
-      "end": "14:28",
+      "start": "17:55",
+      "end": "18:04",
       "seconds": 9.3,
       "chars": 41
     },
     {
-      "page": 24,
+      "page": 28,
       "title": "不要走偏",
-      "start": "14:28",
-      "end": "15:15",
+      "start": "18:04",
+      "end": "18:51",
       "seconds": 46.4,
       "chars": 228
     },
     {
-      "page": 25,
+      "page": 29,
       "title": "第 4 部分　上机实践",
-      "start": "15:15",
-      "end": "15:21",
+      "start": "18:51",
+      "end": "18:57",
       "seconds": 6.0,
       "chars": 21
     },
     {
-      "page": 26,
+      "page": 30,
       "title": "任务清单",
-      "start": "15:21",
-      "end": "16:05",
+      "start": "18:57",
+      "end": "19:41",
       "seconds": 44.7,
       "chars": 222
     },
     {
-      "page": 27,
+      "page": 31,
+      "title": "笔试的 AI 部分考什么",
+      "start": "19:41",
+      "end": "20:32",
+      "seconds": 50.9,
+      "chars": 263
+    },
+    {
+      "page": 32,
+      "title": "一页速记",
+      "start": "20:32",
+      "end": "21:24",
+      "seconds": 51.7,
+      "chars": 242
+    },
+    {
+      "page": 33,
       "title": "本周作业",
-      "start": "16:05",
-      "end": "16:52",
+      "start": "21:24",
+      "end": "22:11",
       "seconds": 46.6,
       "chars": 248
     },
     {
-      "page": 28,
+      "page": 34,
       "title": "思考题",
-      "start": "16:52",
-      "end": "17:28",
+      "start": "22:11",
+      "end": "22:47",
       "seconds": 35.9,
       "chars": 170
     },
     {
-      "page": 29,
+      "page": 35,
       "title": "本周小结",
-      "start": "17:28",
-      "end": "18:16",
+      "start": "22:47",
+      "end": "23:35",
       "seconds": 48.6,
       "chars": 235
     },
     {
-      "page": 30,
+      "page": 36,
       "title": "下周预告",
-      "start": "18:16",
-      "end": "18:37",
+      "start": "23:35",
+      "end": "23:56",
       "seconds": 20.5,
       "chars": 94
     }

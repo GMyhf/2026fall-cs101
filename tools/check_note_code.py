@@ -2019,50 +2019,113 @@ def t_w16_reference_solutions(ns):
                 f'输入 {stdin_text!r} -> 得到 {got!r}，讲义承诺 {want!r}')
 
 
-@case('W14', '当前月考真题 T1–T6：样例与 T6 小规模暴力对拍')
-def t_w14_real_exam_solutions(ns):
+def w14_solutions():
+    """W14 当前正文的 12 段解答：12-03 月考 T1–T6，接着是 12-10 模考 1–6。"""
     sols = visible_stdin_blocks('W14')
-    assert len(sols) == 6, f'W14 当前样卷应有 6 段可运行解答，实际 {len(sols)}'
-    cases = {
-        0: [('1\n', 'End')],
-        1: [('175438\n4\n', '13')],
-        2: [('4\n2\n1 3\n', '2 4')],
-        3: [('keyword\n1\nballoon\n', 'cbizsces')],
-        4: [('4\n0 4 1 3\n4 0 2 1\n1 2 0 5\n3 1 5 0\n', '7')],
-        5: [('2 10\n4 1\n3 3\n', '4')],
-    }
-    for i, items in cases.items():
+    assert len(sols) == 12, f'W14 两场考试应有 12 段可运行解答，实际 {len(sols)}'
+    return sols
+
+
+@case('W14', '12-03 月考与 12-10 模考：12 段解答的样例')
+def t_w14_samples(ns):
+    cases = [
+        [('5 3\n4 2 1 10 5\napple\norange\nmango\n', '7 19'),
+         ('6 5\n3 5 1 6 8 1\npeach\ngrapefruit\nbanana\norange\norange\n', '11 30')],
+        [('100\n9\n90\n20\n20\n30\n50\n60\n70\n80\n90\n', '6')],
+        [('3\n5\n4 15 1 7 9\n3\n2 4 8\n6\n11 13 17 19 23 29\n', '11\n2\n12')],
+        [('4\n3 1 5 2\n4 1 5 233 7\n8 231 343 63 543 54 332 541 674\n6 1 1 1 1 1 1\n',
+          'false\ntrue\ntrue\ntrue')],
+        [('2 3\n1 -5 3\n-2 4 -1\n', '9'), ('1 1\n-7\n', '7')],
+        [('4\n1 2 3 2\n1 2 3 2\n', '3'),
+         ('4\n1 5 5 5\n1 1 1 1\n', '6')],                  # 正序背包会算出 2
+        [('5 5\n1 2 3 4 5\n16 17 18 19 6\n15 24 25 20 7\n14 23 22 21 8\n13 12 11 10 9\n', '25')],
+        [('3\n2 3 1\n', 'PUSH 1\nPUSH 2\nPOP 2\nPUSH 3\nPOP 3\nPOP 1'),
+         ('3\n3 1 2\n', 'NO'), ('2\n1 5\n', 'NO')],        # 无解不得留下半截输出；越界数
+        [('5\n1 2 3 4 5\n5\n5 4 3 2 1\n2\n2 2\n0\n', '0\n10\n0')],
+        [('3 2\n1 2\n2 1\n4 2\n1 2\n4 3\n', 'No\nYes\n2\n1 3\nNo\nNo\n2\n1 4')],
+        [('7\n1 3 5 7 9 11 6\n', '1\n3\n5\n6')],
+        [('5 7 1\n1 2 5\n3 1 4\n2 4 8\n3 2 3\n5 2 9\n3 4 7\n4 5 6\n', '4'),
+         ('6 1 3\n2 6 4\n', '-1')],                        # 不连通且 K > P
+    ]
+    for i, (src, items) in enumerate(zip(w14_solutions(), cases), 1):
         for stdin_text, want in items:
-            got = run_stdin_solution(sols[i], stdin_text)
-            assert got == want, (i + 1, stdin_text, got, want)
+            got = run_stdin_solution(src, stdin_text)
+            assert got.split() == want.split(), (i, stdin_text, got, want)
 
-    # T6 与穷举分配任务数对拍；覆盖 x<y 与 x>y 两种交替能耗。
-    def brute(items, budget):
-        best = 0
-        def dfs(i, used, done):
-            nonlocal best
-            if used > budget:
-                return
-            best = max(best, done)
-            if i == len(items):
-                return
-            x, y = items[i]
-            cost = 0
-            for cnt in range(budget + 1):
-                dfs(i + 1, used + cost, done + cnt)
-                cost += x if cnt % 2 == 0 else y
-        dfs(0, 0, 0)
-        return best
 
-    rnd = random.Random(30204)
+@case('W14', '12 月两场较难的 5 题：小规模暴力对拍')
+def t_w14_brute(ns):
+    sols = w14_solutions()
+    rnd = random.Random(20261210)
+
+    def join(xs):
+        return ' '.join(map(str, xs))
+
     for _ in range(80):
-        items = [(rnd.randint(1, 7), rnd.randint(1, 7))
-                 for _ in range(rnd.randint(1, 3))]
-        budget = rnd.randint(1, 25)
-        text = f'{len(items)} {budget}\n' + ''.join(f'{x} {y}\n' for x, y in items)
-        got = int(run_stdin_solution(sols[5], text))
-        want = brute(items, budget)
-        assert got == want, (items, budget, got, want)
+        # T4 预测赢家：双方逐手极大极小
+        a = [rnd.randint(0, 9) for _ in range(rnd.randint(1, 8))]
+
+        def lead(i, j):
+            if i > j:
+                return 0
+            return max(a[i] - lead(i + 1, j), a[j] - lead(i, j - 1))
+        got = run_stdin_solution(sols[3], f'1\n{len(a)} {join(a)}\n')
+        assert got == ('true' if lead(0, len(a) - 1) >= 0 else 'false'), a
+
+        # T5 星际贸易航线：枚举全部路径，翻掉路径上最小的负数
+        n, m = rnd.randint(1, 4), rnd.randint(1, 4)
+        g = [[rnd.randint(-20, 20) for _ in range(m)] for _ in range(n)]
+        best = None
+        for downs in itertools.combinations(range(n + m - 2), n - 1):
+            x = y = 0
+            path = [g[0][0]]
+            for step in range(n + m - 2):
+                if step in downs:
+                    x += 1
+                else:
+                    y += 1
+                path.append(g[x][y])
+            val = sum(path) - 2 * min(0, min(path))
+            best = val if best is None else max(best, val)
+        text = f'{n} {m}\n' + ''.join(join(r) + '\n' for r in g)
+        assert int(run_stdin_solution(sols[4], text)) == best, (g, best)
+
+        # T6 大佬相助：枚举小 A 打哪些
+        n = rnd.randint(1, 8)
+        hp = [rnd.randint(1, 20) for _ in range(n)]
+        tm = [rnd.randint(1, 4) for _ in range(n)]
+        want = min(sum(hp[i] for i in pick)
+                   for r in range(n + 1) for pick in itertools.combinations(range(n), r)
+                   if sum(tm[i] for i in pick) >= n - r)
+        got = int(run_stdin_solution(sols[5], f'{n}\n{join(hp)}\n{join(tm)}\n'))
+        assert got == want, (hp, tm, got, want)
+
+        # 模考 5 序列的中位数：逐前缀排序
+        a = [rnd.randint(0, 9) for _ in range(rnd.randint(1, 12))]
+        want = [sorted(a[:k])[k // 2] for k in range(1, len(a) + 1, 2)]
+        got = run_stdin_solution(sols[10], f'{len(a)}\n{join(a)}\n')
+        assert list(map(int, got.split())) == want, a
+
+        # 模考 6 电话线路：枚举全部简单路径
+        n = rnd.randint(2, 6)
+        k = rnd.randint(0, n - 1)
+        edges = [(*rnd.sample(range(1, n + 1), 2), rnd.randint(1, 12))
+                 for _ in range(rnd.randint(1, 8))]
+        costs = []
+
+        def walk(u, seen, ws):
+            if u == n:
+                rest = sorted(ws, reverse=True)[k:]
+                costs.append(rest[0] if rest else 0)
+                return
+            for p, q, w in edges:
+                for s, t in ((p, q), (q, p)):
+                    if s == u and t not in seen:
+                        walk(t, seen | {t}, ws + [w])
+        walk(1, {1}, [])
+        text = f'{n} {len(edges)} {k}\n' + ''.join(join(e) + '\n' for e in edges)
+        got = int(run_stdin_solution(sols[11], text))
+        assert got == (min(costs) if costs else -1), (text, got, costs)
 
 
 @case('W16', '当前月考真题 T1–T6：样例与 T6 可达排列暴力对拍')

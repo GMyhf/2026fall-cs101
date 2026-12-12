@@ -38,13 +38,13 @@ https://github.com/GMyhf/2026fall-cs101
 | 11 | `202611_ADS_W11_DP` | 31 | 20:07 | 0-1 / 完全 / 多重背包、LIS、LCS、降维 |
 | 12 | `202611_ADS_W12_DP_BFS` | 32 | 19:44 | BFS 三铁律、带状态 / 多源 BFS、Dijkstra、二分答案 |
 | 13 | `202611_ADS_W13_Computer_Principles_2` | 32 | 20:38 | 编译与解释、GIL、虚拟内存、局部性、综合练习 |
-| 14 | `202612_ADS_W14_AI_Literacy_Exam_Recap` | 32 | 20:28 | LLM 原理、幻觉、提示词、12 月月考讲评（6 题） |
-| 15 | `202612_ADS_W15_Knowledge_Graph_Neural_Network` | 30 | 18:37 | 知识图谱、RAG、神经网络、反向传播、CNN |
+| 14 | `202612_ADS_W14_AI_Literacy_Exam_Recap` | 43 | 28:10 | LLM 原理、幻觉、提示词、12-03 月考与 12-10 模考讲评（12 题，C++ / Python 双解）、让 AI 做同一套题 |
+| 15 | `202612_ADS_W15_Knowledge_Graph_Neural_Network` | 36 | 23:56 | 知识图谱、RAG、神经网络、反向传播、CNN、本地运行大模型、笔试 AI 范围 |
 | 16 | `202612_ADS_W16_Review_Final_Machine_Exam` | 38 | 26:47 | 知识体系总结、期末上机考试命题方案与样卷 |
 
-课件合计 **623 页**，版面 16:9，中文字体 **微软雅黑**，代码字体 **Consolas**。
+课件合计 **640 页**，版面 16:9，中文字体 **微软雅黑**，代码字体 **Consolas**。
 第 3–16 周已改用 `pptx_builder` 重排、页数普遍增加；旁白讲稿已按新页数重写，视频已重新合成。
-16 周视频共 620 节（一节对应一页），`make_video.py NN --check` 全部通过。
+16 周视频共 637 节（一节对应一页），`make_video.py NN --check` 全部通过。
 
 **附加课件**（不对应课程指南的某一周，登记在 `build_all.EXTRA_DECKS`，`python3 build_all.py nov` 生成；不计入上面的合计，暂无视频）：
 

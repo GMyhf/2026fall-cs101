@@ -27,8 +27,8 @@ node lib.js check ../202611_ADS_W10_Intervals_DP_Intro.pptx           # 负尺�
 | 11 | `decks/w11_dp.js` | 31 |
 | 12 | `decks/w12_dp_bfs.js` | 32 |
 | 13 | `decks/w13_computer_principles_2.js` | 32 |
-| 14 | `decks/w14_ai_literacy_exam_recap.js` | 32 |
-| 15 | `decks/w15_knowledge_graph_neural_network.js` | 30 |
+| 14 | `decks/w14_ai_literacy_exam_recap.js` | 43 |
+| 15 | `decks/w15_knowledge_graph_neural_network.js` | 36 |
 | 16 | `decks/w16_review_final_machine_exam.js` | 38 |
 
 页上的运行结果、逐步 trace 都在 Python 3.12 下实跑核对过；改代码时连同结果一起改。
