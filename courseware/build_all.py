@@ -64,6 +64,9 @@ JS_DECKS = {
 EXTRA_DECKS = {
     'nov': ('202611_ADS_November_Exam_Review',
             'pptx_builder/decks/november_exam_review.js'),
+    # 科普教程：跟着一个词元走进大模型（配合 202612_DSA_AI_literacy.md）
+    'qwen': ('202612_ADS_Qwen4_35B_A3B_Tutorial',
+             'pptx_builder/decks/qwen4_visual_tutorial.js'),
 }
 
 # 手工制作、不由脚本生成的课件：键 -> 文件名（不含扩展名）。

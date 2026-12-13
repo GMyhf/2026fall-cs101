@@ -45,6 +45,7 @@ WEEK_FILES = {
     'W16': '202612_ADS_W16_Review_Final_Machine_Exam',
     # 不按周编号的附加讲义（build_all.EXTRA_DECKS）
     'NOV': '202611_ADS_November_Exam_Review',
+    'QWEN': '202612_ADS_Qwen4_35B_A3B_Tutorial',
 }
 
 import re

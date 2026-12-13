@@ -46,11 +46,12 @@ https://github.com/GMyhf/2026fall-cs101
 第 3–16 周已改用 `pptx_builder` 重排、页数普遍增加；旁白讲稿已按新页数重写，视频已重新合成。
 16 周视频共 637 节（一节对应一页），`make_video.py NN --check` 全部通过。
 
-**附加课件**（不对应课程指南的某一周，登记在 `build_all.EXTRA_DECKS`，`python3 build_all.py nov` 生成；不计入上面的合计，暂无视频）：
+**附加课件**（不对应课程指南的某一周，登记在 `build_all.EXTRA_DECKS`，`python3 build_all.py nov` 生成；不计入上面的合计）：
 
 | 键 | 文件名（`.md` / `.pptx` 同名） | 课件页数 | 主题 |
 | ---- | ---- | ---- | ---- |
 | nov | `202611_ADS_November_Exam_Review` | 28 页 | 11 月月考讲评（6 题，C++ / Python 双解）、第 6–10 周知识清单、常见失分点 |
+| qwen | `202612_ADS_Qwen4_35B_A3B_Tutorial` | 23 页 | 科普教程「看见大模型」：跟着一个词元走进 Qwen4（视频 13:18，课件与视频都含动图） |
 
 ---
 
@@ -136,6 +137,7 @@ python3 make_video.py 01 --preview      # 从成品转一份 720p 轻量版，�
 流程：`content/wNN_narration.md` 逐页送进 edge-tts 得到旁白 → 从**当前**
 `.pptx` 现导逐页 PNG（LibreOffice → PDF → `pdftoppm`）→ ffmpeg 把「一张静帧 +
 一段旁白」合成一个片段 → 拼接并做响度归一化（`loudnorm I=-16`）。
+课件里的动态 GIF 会按它在页上的位置叠回画面循环播放（PDF 只留第一帧）。
 
 因为画面是现导的，视频永远和课件同版；`video/wNN.timeline.json` 记下课件与讲稿的
 sha256，任何一边改了而没重新合成，`--check` 就会报「视频过期」。

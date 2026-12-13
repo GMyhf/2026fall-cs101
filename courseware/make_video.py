@@ -11,7 +11,8 @@
     python3 make_video.py talk              # 手工课件（build_all.STATIC_DECKS 的键）
 
 画面**从当前 .pptx 现导**（LibreOffice → PDF → PNG），不依赖任何预先存在的图片，
-所以视频永远和课件同版。旁白来自 content/wNN_narration.md，一节对应一页。
+所以视频永远和课件同版。课件里的**动态 GIF** 会按它在页上的位置叠回画面循环播放
+（PDF 只留第一帧）。旁白来自 content/wNN_narration.md，一节对应一页。
 
 产物:
     2026NN_ADS_WNN_*.mp4           成品（1080p）
@@ -51,6 +52,7 @@ RATE = os.environ.get('TTS_RATE', '+0%')
 
 HEAD = 0.4      # 每页开始前的静默
 TAIL = 1.0      # 每页读完后的静默留白
+TTS_TRIES = 5   # 单页语音合成的最多尝试次数（网络超时时重试）
 BG = '0x12395B'  # 画面补边色，取 deck.py 的主色 NAVY
 
 SECTION = re.compile(r'^## P(\d+)｜(.+?)\s*$', re.M)
@@ -174,8 +176,20 @@ def synth(sections, audio_dir):
             # 同一页的旧音频（讲稿改过）清掉，别在工作目录里越攒越多
             for stale in audio_dir.glob(f'n-{pid}-*.mp3'):
                 stale.unlink()
-            run(['edge-tts', '--voice', VOICE, '--rate', RATE,
-                 '--text', spoken, '--write-media', mp3])
+            # 先写临时文件，成功才改名：edge-tts 中途断网会留下半截 mp3，
+            # 直接写目标文件的话，重跑就把半截当缓存复用，这一页只念开头几秒。
+            part = mp3.with_suffix('.part')
+            for attempt in range(1, TTS_TRIES + 1):
+                r = subprocess.run(['edge-tts', '--voice', VOICE, '--rate', RATE,
+                                    '--text', spoken, '--write-media', str(part)],
+                                   capture_output=True)
+                if r.returncode == 0:
+                    break
+                print(f'P{pid} 语音合成失败，第 {attempt}/{TTS_TRIES} 次')
+            else:
+                part.unlink(missing_ok=True)
+                sys.exit('edge-tts 失败：' + r.stderr.decode('utf-8', 'replace')[-500:])
+            part.replace(mp3)
             mark = ' 新'
         else:
             mark = ''
@@ -212,20 +226,55 @@ def export_frames(pptx, outdir):
 
 
 # ---------------------------------------------------------------- 合成
-def build_clips(meta, frames, clips):
+def extract_gifs(pptx, outdir):
+    """找出课件里的动态 GIF，返回 {页号: [(文件, x, y, w, h), …]}，坐标按 1920×1080。
+
+    画面走 PDF 导出，GIF 只剩第一帧；位置直接从课件里读，不另写一份配置，
+    课件挪了图，视频自动跟着挪。
+    """
+    from pptx import Presentation
+    prs = Presentation(str(pptx))
+    scale = min(1920 / prs.slide_width, 1080 / prs.slide_height)
+    ox = (1920 - prs.slide_width * scale) / 2
+    oy = (1080 - prs.slide_height * scale) / 2
+    shutil.rmtree(outdir, ignore_errors=True)
+    found = {}
+    for no, slide in enumerate(prs.slides, start=1):
+        for shape in slide.shapes:
+            if shape.shape_type != 13 or shape.image.ext != 'gif':
+                continue
+            blob = shape.image.blob
+            if blob.count(b'\x21\xf9\x04') < 2:      # 图形控制块不足两个 = 静态图
+                continue
+            outdir.mkdir(parents=True, exist_ok=True)
+            items = found.setdefault(no, [])
+            gif = outdir / f'g-{no:02d}-{len(items)}.gif'
+            gif.write_bytes(blob)
+            items.append((gif, round(ox + shape.left * scale), round(oy + shape.top * scale),
+                          round(shape.width * scale), round(shape.height * scale)))
+    return found
+
+
+def build_clips(meta, frames, clips, gifs=None):
     clips.mkdir(parents=True, exist_ok=True)
     paths = []
     for m in meta:
         pid = '%02d' % m['page']
         clip = clips / f'c-{pid}.mp4'
+        inputs, video, last = [], '', 'v'
+        for i, (gif, x, y, w, h) in enumerate((gifs or {}).get(m['page'], [])):
+            inputs += ['-ignore_loop', '0', '-i', gif]
+            video += (f';[{i + 2}:v]fps=30,scale={w}:{h}:flags=lanczos,setsar=1[g{i}]'
+                      f';[{last}][g{i}]overlay={x}:{y}[v{i}]')
+            last = f'v{i}'
         run(['ffmpeg', '-y', '-loop', '1', '-framerate', '30',
-             '-i', frames / f'slide-{pid}.png', '-i', m['audio'],
+             '-i', frames / f'slide-{pid}.png', '-i', m['audio'], *inputs,
              '-filter_complex',
              '[0:v]scale=1920:1080:force_original_aspect_ratio=decrease,'
              f'pad=1920:1080:(ow-iw)/2:(oh-ih)/2:color={BG},setsar=1[v];'
              '[1:a]adelay=%d|%d,apad=whole_dur=%.3f,aresample=48000[a]'
-             % (int(HEAD * 1000), int(HEAD * 1000), m['clip']),
-             '-map', '[v]', '-map', '[a]', '-t', '%.3f' % m['clip'],
+             % (int(HEAD * 1000), int(HEAD * 1000), m['clip']) + video,
+             '-map', f'[{last}]', '-map', '[a]', '-t', '%.3f' % m['clip'],
              '-c:v', 'libx264', '-preset', 'medium', '-crf', '23',
              '-pix_fmt', 'yuv420p',
              '-c:a', 'aac', '-ar', '48000', '-ac', '2', '-b:a', '128k',
@@ -437,7 +486,8 @@ def main():
     if nframes != pages:
         sys.exit(f'导出 {nframes} 张画面，课件 {pages} 页 —— 对不上')
 
-    build_clips(meta, WORK / 'frames', WORK / 'clips')
+    build_clips(meta, WORK / 'frames', WORK / 'clips',
+                extract_gifs(pptx, WORK / 'gifs'))
     concat([WORK / 'clips' / ('c-%02d.mp4' % m['page']) for m in meta], mp4)
 
     write_srt(meta, srt)

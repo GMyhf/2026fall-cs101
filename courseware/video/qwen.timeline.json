@@ -1,0 +1,193 @@
+{
+  "voice": "zh-CN-YunyangNeural",
+  "rate": "+0%",
+  "total": "13:18",
+  "source_pptx_sha256": "d162f6265f7f9757ffd681344a90c6e803ed810b4f996cb506b201cb408c78a8",
+  "source_script_sha256": "c41245da2afc6a14eead57a8fada86d9a73ee37ce2bac4bd1bce29c31df74e58",
+  "sections": [
+    {
+      "page": 1,
+      "title": "封面",
+      "start": "00:00",
+      "end": "00:20",
+      "seconds": 20.4,
+      "chars": 101
+    },
+    {
+      "page": 2,
+      "title": "这节课要回答四个问题",
+      "start": "00:20",
+      "end": "00:54",
+      "seconds": 34.0,
+      "chars": 167
+    },
+    {
+      "page": 3,
+      "title": "先说清楚：看到的是什么",
+      "start": "00:54",
+      "end": "01:31",
+      "seconds": 36.7,
+      "chars": 192
+    },
+    {
+      "page": 4,
+      "title": "一个词元穿过 40 层",
+      "start": "01:31",
+      "end": "02:03",
+      "seconds": 31.5,
+      "chars": 181
+    },
+    {
+      "page": 5,
+      "title": "从左到右，一共四步",
+      "start": "02:03",
+      "end": "02:44",
+      "seconds": 41.5,
+      "chars": 205
+    },
+    {
+      "page": 6,
+      "title": "写一句话，就是一个循环",
+      "start": "02:44",
+      "end": "03:14",
+      "seconds": 30.2,
+      "chars": 177
+    },
+    {
+      "page": 7,
+      "title": "温度：越低越集中，越高越分散",
+      "start": "03:14",
+      "end": "03:50",
+      "seconds": 35.8,
+      "chars": 188
+    },
+    {
+      "page": 8,
+      "title": "一个词，不一定是一个词元",
+      "start": "03:50",
+      "end": "04:16",
+      "seconds": 25.5,
+      "chars": 143
+    },
+    {
+      "page": 9,
+      "title": "猜一猜：Paris 的概率是多少？",
+      "start": "04:16",
+      "end": "04:38",
+      "seconds": 22.6,
+      "chars": 116
+    },
+    {
+      "page": 10,
+      "title": "答案：只有 14.3%",
+      "start": "04:38",
+      "end": "05:14",
+      "seconds": 35.5,
+      "chars": 179
+    },
+    {
+      "page": 11,
+      "title": "前文越具体，答案越集中",
+      "start": "05:14",
+      "end": "05:58",
+      "seconds": 44.4,
+      "chars": 231
+    },
+    {
+      "page": 12,
+      "title": "拉开第 20 层",
+      "start": "05:58",
+      "end": "06:23",
+      "seconds": 24.8,
+      "chars": 120
+    },
+    {
+      "page": 13,
+      "title": "注意力：前面的词元，各看多重",
+      "start": "06:23",
+      "end": "07:04",
+      "seconds": 41.1,
+      "chars": 223
+    },
+    {
+      "page": 14,
+      "title": "40 层里，为什么只有 10 层回头看原文？",
+      "start": "07:04",
+      "end": "07:42",
+      "seconds": 37.5,
+      "chars": 185
+    },
+    {
+      "page": 15,
+      "title": "请专家：256 选 8",
+      "start": "07:42",
+      "end": "08:17",
+      "seconds": 35.3,
+      "chars": 181
+    },
+    {
+      "page": 16,
+      "title": "有\"动物专家\"吗？用集合检验",
+      "start": "08:17",
+      "end": "08:57",
+      "seconds": 40.0,
+      "chars": 213
+    },
+    {
+      "page": 17,
+      "title": "拆到底，是乘法和加法",
+      "start": "08:57",
+      "end": "09:36",
+      "seconds": 39.0,
+      "chars": 195
+    },
+    {
+      "page": 18,
+      "title": "参数地图：面积就是参数个数",
+      "start": "09:36",
+      "end": "10:11",
+      "seconds": 34.9,
+      "chars": 165
+    },
+    {
+      "page": 19,
+      "title": "自己算：35B、3B 和内存",
+      "start": "10:11",
+      "end": "11:04",
+      "seconds": 53.6,
+      "chars": 266
+    },
+    {
+      "page": 20,
+      "title": "为什么有的地方写 56B、57B？",
+      "start": "11:04",
+      "end": "11:36",
+      "seconds": 31.3,
+      "chars": 154
+    },
+    {
+      "page": 21,
+      "title": "四个容易误解的地方",
+      "start": "11:36",
+      "end": "12:08",
+      "seconds": 31.9,
+      "chars": 155
+    },
+    {
+      "page": 22,
+      "title": "思考与练习",
+      "start": "12:08",
+      "end": "12:46",
+      "seconds": 38.2,
+      "chars": 197
+    },
+    {
+      "page": 23,
+      "title": "回到开头的四个问题",
+      "start": "12:46",
+      "end": "13:18",
+      "seconds": 32.5,
+      "chars": 149
+    }
+  ]
+}
