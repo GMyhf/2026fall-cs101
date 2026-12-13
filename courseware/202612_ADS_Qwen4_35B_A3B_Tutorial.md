@@ -19,7 +19,9 @@
 
 ## 0. 课前准备
 
-- 打开 https://sashasaw.github.io/qwen-atlas 。整个网页就是一个约 25MB 的 HTML 文件，**上课前先用浏览器“另存为”到本地**，断网也能用。
+- 打开 https://sashasaw.github.io/qwen-atlas 。整个网页就是一个约 25MB 的 HTML 文件，**上课前先存到本地**，断网也能用。两种办法任选：
+  - 用本仓库里的离线版：[assets/Neural Atlas · Qwen4 in 3D.html](<../assets/Neural Atlas · Qwen4 in 3D.html>)，下载后双击打开。
+  - 自己下载：在终端运行 `curl -L -o atlas.html https://sashasaw.github.io/qwen-atlas/`；或者在浏览器里“另存为”，保存类型选“**仅 HTML**”。不要选“网页，全部”，否则会把当时的画面一起存进去，打开后标签有重影。
 - 页面是英文的，本文用**粗体**标出要点击的按钮原文。
 - 投影时按 `F` 全屏，按 `R` 视角复位。常用键：`空格` 播放或暂停，`←` `→` 前进后退，`Esc` 返回。
 - 机房电脑带不动三维画面时，直接用本文的截图和动图讲。
