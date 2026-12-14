@@ -1,9 +1,9 @@
 {
   "voice": "zh-CN-YunyangNeural",
   "rate": "+0%",
-  "total": "26:47",
-  "source_pptx_sha256": "d12288e87c57ab95bf6a45ee37545e5ea4eba5bcbfa4d0ba3a902a566d81938a",
-  "source_script_sha256": "17d1872872b562bcb538a1fa16e5a6169cb48480d0e48a62660726681e0ac1ad",
+  "total": "26:48",
+  "source_pptx_sha256": "e990864562c291f65d0fbd0f1dfd4b02b0f55599b6e586468819e68187eb092e",
+  "source_script_sha256": "3154e4c1045534574991ceb3204653818cdda6479b7f14e051d42e0d9b248f11",
   "sections": [
     {
       "page": 1,
@@ -250,62 +250,62 @@
       "title": "必须能默写的 12 个模板",
       "start": "20:33",
       "end": "21:25",
-      "seconds": 51.3,
-      "chars": 266
+      "seconds": 51.2,
+      "chars": 275
     },
     {
       "page": 32,
       "title": "十页 A4 cheat sheet 的建议内容",
       "start": "21:25",
-      "end": "22:13",
-      "seconds": 48.0,
-      "chars": 245
+      "end": "22:14",
+      "seconds": 49.5,
+      "chars": 262
     },
     {
       "page": 33,
       "title": "考场流程",
-      "start": "22:13",
-      "end": "23:04",
+      "start": "22:14",
+      "end": "23:05",
       "seconds": 51.1,
       "chars": 249
     },
     {
       "page": 34,
       "title": "高频陷阱清单",
-      "start": "23:04",
-      "end": "23:59",
-      "seconds": 54.7,
-      "chars": 280
+      "start": "23:05",
+      "end": "24:00",
+      "seconds": 55.0,
+      "chars": 285
     },
     {
       "page": 35,
       "title": "三条硬性提醒",
-      "start": "23:59",
-      "end": "24:26",
+      "start": "24:00",
+      "end": "24:28",
       "seconds": 27.6,
       "chars": 130
     },
     {
       "page": 36,
       "title": "命题与阅卷检查清单",
-      "start": "24:26",
-      "end": "25:23",
+      "start": "24:28",
+      "end": "25:24",
       "seconds": 56.6,
       "chars": 267
     },
     {
       "page": 37,
       "title": "本周小结",
-      "start": "25:23",
-      "end": "26:14",
+      "start": "25:24",
+      "end": "26:15",
       "seconds": 50.9,
       "chars": 258
     },
     {
       "page": 38,
       "title": "课程结语",
-      "start": "26:14",
-      "end": "26:47",
+      "start": "26:15",
+      "end": "26:48",
       "seconds": 33.0,
       "chars": 163
     }

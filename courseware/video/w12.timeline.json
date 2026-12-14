@@ -1,9 +1,9 @@
 {
   "voice": "zh-CN-YunyangNeural",
   "rate": "+0%",
-  "total": "19:44",
-  "source_pptx_sha256": "7e7033f3301d0dc8baae7b6115c1fa591512310f876f5f7af6e19340097b5915",
-  "source_script_sha256": "26d4d27e6e4bc9e36b4541ee7647055202833f0ffa362e78cc0a85701869f4c4",
+  "total": "20:37",
+  "source_pptx_sha256": "beb405d9316fddfe9a4ba1350af694db0b7b943393830a293fbe470bbd1092d9",
+  "source_script_sha256": "602d9c789c9764f9f4925f06603928461984824345335b3966e6fd51c85912a2",
   "sections": [
     {
       "page": 1,
@@ -185,79 +185,79 @@
       "page": 23,
       "title": "最小化最大值：一类高频题型",
       "start": "13:10",
-      "end": "13:49",
-      "seconds": 39.1,
-      "chars": 198
+      "end": "13:50",
+      "seconds": 40.1,
+      "chars": 204
     },
     {
       "page": 24,
-      "title": "例：河中跳房子",
-      "start": "13:49",
-      "end": "14:28",
-      "seconds": 39.2,
-      "chars": 207
+      "title": "模板：照搬标准库 bisect_left 的循环",
+      "start": "13:50",
+      "end": "14:38",
+      "seconds": 47.5,
+      "chars": 253
     },
     {
       "page": 25,
-      "title": "求最大可行值时，mid 的加一不能少",
-      "start": "14:28",
-      "end": "15:00",
-      "seconds": 31.7,
-      "chars": 188
+      "title": "例：河中跳房子",
+      "start": "14:38",
+      "end": "15:40",
+      "seconds": 62.0,
+      "chars": 320
     },
     {
       "page": 26,
       "title": "例：月度开销",
-      "start": "15:00",
-      "end": "15:52",
-      "seconds": 52.2,
-      "chars": 268
+      "start": "15:40",
+      "end": "16:43",
+      "seconds": 63.8,
+      "chars": 332
     },
     {
       "page": 27,
       "title": "网格 DP 与搜索的分界",
-      "start": "15:52",
-      "end": "16:34",
+      "start": "16:43",
+      "end": "17:25",
       "seconds": 41.6,
       "chars": 193
     },
     {
       "page": 28,
       "title": "例：最小路径和",
-      "start": "16:34",
-      "end": "17:13",
+      "start": "17:25",
+      "end": "18:04",
       "seconds": 39.4,
       "chars": 201
     },
     {
       "page": 29,
       "title": "本周作业",
-      "start": "17:13",
-      "end": "18:00",
+      "start": "18:04",
+      "end": "18:51",
       "seconds": 46.5,
       "chars": 231
     },
     {
       "page": 30,
       "title": "思考题",
-      "start": "18:00",
-      "end": "18:44",
+      "start": "18:51",
+      "end": "19:35",
       "seconds": 44.5,
       "chars": 229
     },
     {
       "page": 31,
       "title": "本周小结",
-      "start": "18:44",
-      "end": "19:26",
-      "seconds": 41.4,
-      "chars": 212
+      "start": "19:35",
+      "end": "20:18",
+      "seconds": 42.5,
+      "chars": 227
     },
     {
       "page": 32,
       "title": "下周预告",
-      "start": "19:26",
-      "end": "19:44",
+      "start": "20:18",
+      "end": "20:37",
       "seconds": 18.7,
       "chars": 78
     }

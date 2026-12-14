@@ -464,6 +464,34 @@ print(num_islands(["11000", "11000", "00100", "00011"]))    # 3
 
 **判定函数必须是单调的**：若 x 可行，则所有比 x 更"宽松"的也可行。
 
+**二分的写法统一照搬标准库 `bisect_left` 的循环**
+（源码：<https://github.com/python/cpython/blob/main/Lib/bisect.py>，下面省去了参数检查和 `key`）：
+
+```python
+def bisect_left(a, x, lo=0, hi=None):
+    """返回第一个满足 a[i] >= x 的下标 i。"""
+    if hi is None:
+        hi = len(a)
+    while lo < hi:                  # 区间 [lo, hi)
+        mid = (lo + hi) // 2
+        if a[mid] < x:
+            lo = mid + 1            # mid 太小，排除
+        else:
+            hi = mid
+    return lo
+```
+
+区间始终是**左闭右开** `[lo, hi)`，`mid` 一律下取整，两个分支固定是 `lo = mid + 1` 和 `hi = mid`。
+每一轮区间都严格变短，所以**不会死循环**，也不用记"什么时候要上取整"。
+
+二分答案就是把 `a[mid] < x` 换成判定函数，再用 `ans` 记下最近一次可行的 `mid`：
+
+| | `lo = mid + 1` 的条件 | `hi = mid` 的条件 | 答案 |
+| ---- | ---- | ---- | ---- |
+| `bisect_left` | `a[mid] < x` | `a[mid] >= x` | `lo` |
+| 河中跳房子（求最大） | `mid` 可行，记入 `ans`，再试更大 | `mid` 不可行 | `ans`（等于 `lo - 1`） |
+| 月度开销（求最小） | `mid` 不可行 | `mid` 可行，记入 `ans`，再试更小 | `ans`（等于 `lo`） |
+
 ## 5.1 例：河中跳房子
 
 **M08210: 河中跳房子**，<http://cs101.openjudge.cn/practice/08210/>
@@ -475,34 +503,36 @@ def river_hopscotch(L, m, rocks):
     """L: 河宽；m: 最多移走的石头数；rocks: 石头位置。"""
     stones = sorted(rocks) + [L]
 
-    def feasible(gap):
-        """能否让所有相邻间距 >= gap（移走不超过 m 块）？"""
-        removed, last = 0, 0
+    def check(gap):
+        """True：要移走的石头超过 m 块，gap 不可行。"""
+        num, now = 0, 0
         for s in stones:
-            if s - last < gap:
-                removed += 1               # 这块太近，移走
-                if removed > m:
-                    return False
+            if s - now < gap:
+                num += 1            # 离上一块太近，移走
             else:
-                last = s
-        return True
+                now = s
+        return num > m
 
-    lo, hi = 0, L
+    lo, hi = 0, L + 1               # 区间 [lo, hi)，L 也要能试到
+    ans = -1
     while lo < hi:
-        mid = (lo + hi + 1) // 2           # 求最大可行值，mid 上取整
-        if feasible(mid):
-            lo = mid
+        mid = (lo + hi) // 2
+        if check(mid):
+            hi = mid
         else:
-            hi = mid - 1
-    return lo
+            ans = mid               # 记录可行的 mid
+            lo = mid + 1            # 继续尝试更大的值
+    return ans
 
 
 print(river_hopscotch(25, 2, [2, 11, 14, 17, 21]))    # 4
 ```
 
-> **`mid = (lo + hi + 1) // 2` 的加一不能少**：求"最大可行值"时，
-> 若用 `(lo+hi)//2` 且 `lo = mid`，当 `hi = lo + 1` 时会死循环。
-> **记法：`lo = mid` 就要上取整，`hi = mid` 就用下取整。**
+> **上界为什么是 `L + 1`？** 区间左闭右开，`hi` 本身永远不会被试到。
+> 石头可以全部移走时，答案就是 `L`：例如 `L = 25`、`m = 5`、石头在 1、2、3、4、5，应输出 25。
+> 若写成 `hi = L`，`L` 试不到，会错答 24。所以上界要取一个**一定不可行**的值 `L + 1`。
+>
+> **`num == m` 算可行**：题目允许移走 m 块，所以判"不可行"用 `num > m`，不能写成 `>=`。
 
 ## 5.2 例：月度开销
 
@@ -512,35 +542,42 @@ print(river_hopscotch(25, 2, [2, 11, 14, 17, 21]))    # 4
 
 ```python
 def monthly_expense(costs, m):
-    def feasible(limit):
-        """每段和不超过 limit，最少要分几段？"""
-        groups, cur = 1, 0
+    def check(limit):
+        """True：要分的段数超过 m，limit 不可行。"""
+        num, s = 1, 0
         for c in costs:
-            if cur + c > limit:
-                groups += 1
-                cur = c
+            if s + c > limit:
+                num += 1            # 装不下，新开一段
+                s = c
             else:
-                cur += c
-        return groups <= m
+                s += c
+        return num > m
 
-    lo, hi = max(costs), sum(costs)        # 下界：最大单日；上界：全部一段
+    lo, hi = max(costs), sum(costs) + 1    # 区间 [lo, hi)
+    ans = -1
     while lo < hi:
-        mid = (lo + hi) // 2               # 求最小可行值，下取整
-        if feasible(mid):
-            hi = mid
+        mid = (lo + hi) // 2
+        if check(mid):
+            lo = mid + 1            # 太小，mid 也排除
         else:
-            lo = mid + 1
-    return lo
+            ans = mid               # 记录可行的 mid
+            hi = mid                # 继续尝试更小的值
+    return ans
 
 
 print(monthly_expense([100, 400, 300, 100, 500, 101, 400], 5))   # 500
 ```
 
+> **范围**：下界是最大的单日开销，再小就装不下那一天；全部之和一定可行，
+> 上界取 `sum(costs) + 1`，才能让"全部之和"本身也落在 `[lo, hi)` 里，被试到并记入 `ans`。
+>
+> **`num <= m` 都算可行**：段数不足 m 时，把某一段再切开，每段和只会变小，所以同样用 `num > m` 判"不可行"。
+
 **二分答案的三步模板**：
 
-1. 确定答案的**取值范围** [lo, hi]；
-2. 写出**判定函数** `feasible(x)`，并确认它单调；
-3. 二分（求最小用 `hi = mid`，求最大用 `lo = mid` + 上取整）。
+1. 确定答案的**取值范围**，写成左闭右开 `[lo, hi)`，上界比最大的可能答案多 1；
+2. 写出**判定函数** `check(x)`（返回 True 表示不可行），并确认它单调；
+3. 套 `bisect_left` 的循环：可行就记 `ans = mid`，再往更优的一侧找。求最大往右（`lo = mid + 1`），求最小往左（`hi = mid`）。
 
 ---
 
@@ -602,7 +639,7 @@ print(min_path_sum([[1, 3, 1], [1, 5, 1], [4, 2, 1]]))    # 7
 1. BFS 若在**出队时**才标记 visited，会发生什么？构造一个例子说明队列会变多大。
 2. 为什么无权图的 BFS 第一次访问就是最短距离？用归纳法证明。
 3. 边权只有 0 和 1 的图，能否不用堆而用双端队列做到 O(V+E)？（提示：0 权走 `appendleft`）
-4. 二分答案时，`feasible` 不单调会怎样？为"河中跳房子"构造一个错误的判定函数看结果。
+4. 二分答案时，`check` 不单调会怎样？为"河中跳房子"构造一个错误的判定函数看结果。
 5. 变换的迷宫（T04129）的状态要加一维什么？为什么普通的 `visited[x][y]` 不够用？
 
 ---
@@ -614,7 +651,7 @@ print(min_path_sum([[1, 3, 1], [1, 5, 1], [4, 2, 1]]))    # 7
 3. **要"最短"就 BFS，要"所有"就 DFS**；边权不同用 **Dijkstra**（堆 + 过期条目跳过）。
 4. **多源 BFS**：所有起点一起入队，一遍解决"到最近的某类点的距离"。
 5. 带状态的 BFS：状态里加上剩余资源 / 时间 / 钥匙，剪枝条件是"不更优就不扩展"。
-6. **二分答案**三步：定范围、写单调判定、二分。求最大用 `lo = mid` + 上取整。
+6. **二分答案**三步：定范围 `[lo, hi)`、写单调判定、套 `bisect_left` 的循环，用 `ans` 记录可行的 `mid`。
 7. 网格上**方向单调（无环）→ DP，方向任意（有环）→ 搜索**。
 
 **下周预告**：回到计算机本身——**计算机原理（2/2）**：进程、内存、编译与执行，以及阶段综合练习。

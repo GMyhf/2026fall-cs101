@@ -431,76 +431,96 @@ sectionSlide("Part 3", "二分答案与网格 DP", "求最小的最大值 / 最�
   const s = content("5", "5 二分查找答案", "最小化最大值：一类高频题型");
   callout(s, "什么时候能二分答案", "一类高频题型：**「求最小的最大值」或「求最大的最小值」**。直接求很难，但**给定一个答案候选，判断它可行与否很容易**——于是对答案二分。", 0.5, 1.1, 9.0, 1.3, { fontSize: 14, fill: C.mint, tcolor: C.dark, lsm: 1.25 });
   callout(s, "判定函数必须单调", "若答案 x 可行，则所有比 x 更「宽松」的也可行——这是二分能收敛到正确答案的前提。判定函数不单调，二分就会给出错误结果。", 0.5, 2.55, 9.0, 1.3, { fontSize: 13, fill: "FDF0EE", tcolor: C.bad, lsm: 1.2 });
-  text(s, "下面两个例题分别对应「求最大」和「求最小」两种写法。", 0.5, 4.0, 9.0, 0.4, { fontSize: 12.5 });
+  text(s, "下面两个例题，一个求最大，一个求最小，都套用标准库 `bisect_left` 的同一个循环。", 0.5, 4.0, 9.0, 0.4, { fontSize: 12.5 });
+}
+
+// 5 bisect_left template
+{
+  const s = content("5", "5 二分查找答案", "模板：照搬标准库 bisect_left 的循环");
+  codeBlock(s, `def bisect_left(a, x, lo=0, hi=None):
+    """返回第一个满足 a[i] >= x 的下标 i。"""
+    if hi is None:
+        hi = len(a)
+    while lo < hi:                  # 区间 [lo, hi)
+        mid = (lo + hi) // 2
+        if a[mid] < x:
+            lo = mid + 1            # mid 太小，排除
+        else:
+            hi = mid
+    return lo`, 0.5, 1.05, 5.3, 2.05, { fontSize: 10, lang: "py" });
+  callout(s, "为什么不会死循环", "区间始终**左闭右开** `[lo, hi)`，`mid` 一律下取整，分支固定是 `lo = mid + 1` 和 `hi = mid`：每一轮区间都严格变短，不用记「什么时候要上取整」。", 6.0, 1.05, 3.5, 2.05, { fontSize: 11.5, fill: C.mint, tcolor: C.dark, lsm: 1.15 });
+  table(s, [
+    ["", "lo = mid + 1 的条件", "hi = mid 的条件", "答案"],
+    ["bisect_left", { t: "a[mid] < x", mono: true }, { t: "a[mid] >= x", mono: true }, { t: "lo", mono: true }],
+    ["河中跳房子（求最大）", "可行：记 ans，再试更大", "不可行", "ans，等于 lo - 1"],
+    ["月度开销（求最小）", "不可行", "可行：记 ans，再试更小", "ans，等于 lo"],
+  ], 0.5, 3.28, 9.0, [2.3, 2.6, 2.4, 1.7], { fontSize: 11, rowH: 0.36 });
+  text(s, "二分答案：把 `a[mid] < x` 换成判定函数，再用 `ans` 记下最近一次可行的 `mid`。", 0.5, 4.78, 9.0, 0.3, { fontSize: 11.5 });
 }
 
 // 5.1 river hopscotch
 {
   const s = content("5.1", "5 二分查找答案", "例：河中跳房子（求最大的最小值）");
-  text(s, "**M08210**——移走最多 m 块石头，使剩下相邻石头间的**最小距离最大**。", 0.5, 1.0, 9.0, 0.4, { fontSize: 11.5, lsm: 1.15 });
+  text(s, "**M08210**——移走最多 m 块石头，使剩下相邻石头间的**最小距离最大**。", 0.5, 1.0, 9.0, 0.3, { fontSize: 11.5, lsm: 1.15 });
   codeBlock(s, `def river_hopscotch(L, m, rocks):
     stones = sorted(rocks) + [L]
 
-    def feasible(gap):
-        """能否让所有相邻间距 >= gap（移走不超过 m 块）？"""
-        removed, last = 0, 0
+    def check(gap):
+        """True：要移走的石头超过 m 块，gap 不可行。"""
+        num, now = 0, 0
         for s in stones:
-            if s - last < gap:
-                removed += 1               # 这块太近，移走
-                if removed > m:
-                    return False
+            if s - now < gap:
+                num += 1            # 离上一块太近，移走
             else:
-                last = s
-        return True
+                now = s
+        return num > m
 
-    lo, hi = 0, L
+    lo, hi = 0, L + 1               # 区间 [lo, hi)，L 也要能试到
+    ans = -1
     while lo < hi:
-        mid = (lo + hi + 1) // 2           # 求最大可行值，mid 上取整
-        if feasible(mid):
-            lo = mid
+        mid = (lo + hi) // 2
+        if check(mid):
+            hi = mid
         else:
-            hi = mid - 1
-    return lo
+            ans = mid               # 记录可行的 mid
+            lo = mid + 1            # 继续尝试更大的值
+    return ans
 
-
-print(river_hopscotch(25, 2, [2, 11, 14, 17, 21]))    # 4`, 0.5, 1.45, 9.0, 3.15, { fontSize: 9, lang: "py" });
-}
-
-// 5.1 callout page for the +1 trap
-{
-  const s = content("5.1", "5 二分查找答案", "⚠️ 求最大可行值时，mid 的加一不能少");
-  callout(s, "为什么", "`mid = (lo + hi + 1) // 2`：求「最大可行值」时，若用 `(lo+hi)//2` 且 `lo = mid`，当 `hi = lo + 1` 时 mid 恒等于 lo，会**死循环**。", 0.5, 1.1, 9.0, 1.3, { fontSize: 13.5, fill: "FDF0EE", tcolor: C.bad, lsm: 1.2 });
-  callout(s, "记法", "**`lo = mid` 就要上取整，`hi = mid` 就用下取整。**", 0.5, 2.6, 9.0, 0.75, { fontSize: 15, fill: C.mint, tcolor: C.dark });
+print(river_hopscotch(25, 2, [2, 11, 14, 17, 21]))    # 4`, 0.5, 1.35, 5.9, 3.75, { fontSize: 8.6, lang: "py" });
+  callout(s, "上界为什么是 L + 1", "左闭右开，`hi` 本身试不到。石头全部移走时答案就是 `L`：`L = 25`、`m = 5`、石头在 1 到 5，应输出 25；写成 `hi = L` 会错答 24。", 6.55, 1.35, 2.95, 2.2, { fontSize: 11, fill: "FDF0EE", tcolor: C.bad, lsm: 1.15 });
+  callout(s, "num == m 算可行", "题目允许移走 m 块，所以判「不可行」用 `num > m`，不能写成 `>=`。", 6.55, 3.7, 2.95, 1.4, { fontSize: 11, fill: C.mint, tcolor: C.dark, lsm: 1.15 });
 }
 
 // 5.2 monthly expense
 {
   const s = content("5.2", "5 二分查找答案", "例：月度开销（求最小的最大值）");
-  text(s, "**M04135**——把 n 天的开销分成 m 段连续区间，使**每段和的最大值最小**。", 0.5, 1.0, 9.0, 0.4, { fontSize: 11.5, lsm: 1.15 });
+  text(s, "**M04135**——把 n 天的开销分成 m 段连续区间，使**每段和的最大值最小**。", 0.5, 1.0, 9.0, 0.3, { fontSize: 11.5, lsm: 1.15 });
   codeBlock(s, `def monthly_expense(costs, m):
-    def feasible(limit):
-        """每段和不超过 limit，最少要分几段？"""
-        groups, cur = 1, 0
+    def check(limit):
+        """True：要分的段数超过 m，limit 不可行。"""
+        num, s = 1, 0
         for c in costs:
-            if cur + c > limit:
-                groups += 1
-                cur = c
+            if s + c > limit:
+                num += 1            # 装不下，新开一段
+                s = c
             else:
-                cur += c
-        return groups <= m
+                s += c
+        return num > m
 
-    lo, hi = max(costs), sum(costs)        # 下界：最大单日；上界：全部一段
+    lo, hi = max(costs), sum(costs) + 1    # 区间 [lo, hi)
+    ans = -1
     while lo < hi:
-        mid = (lo + hi) // 2               # 求最小可行值，下取整
-        if feasible(mid):
-            hi = mid
+        mid = (lo + hi) // 2
+        if check(mid):
+            lo = mid + 1            # 太小，mid 也排除
         else:
-            lo = mid + 1
-    return lo
+            ans = mid               # 记录可行的 mid
+            hi = mid                # 继续尝试更小的值
+    return ans
 
-
-print(monthly_expense([100, 400, 300, 100, 500, 101, 400], 5))   # 500`, 0.5, 1.4, 9.0, 2.95, { fontSize: 7.4, lang: "py" });
-  callout(s, "二分答案的三步模板", "①定范围 [lo,hi]；②写判定函数 `feasible(x)` 并确认单调；③二分（求最小用 `hi=mid`，求最大用 `lo=mid` + 上取整）。", 0.5, 4.45, 9.0, 0.65, { fontSize: 10, fill: C.mint, tcolor: C.dark, lsm: 1.1 });
+print(monthly_expense([100, 400, 300, 100, 500, 101, 400], 5))   # 500`, 0.5, 1.35, 5.9, 3.75, { fontSize: 8.6, lang: "py" });
+  callout(s, "取值范围", "下界是最大的单日开销；全部之和一定可行，上界再加 1，才能试到它本身。", 6.55, 1.35, 2.95, 1.35, { fontSize: 11, lsm: 1.15 });
+  callout(s, "二分答案的三步模板", "①定范围 `[lo, hi)`；②写判定函数 `check(x)`，确认单调；③套 `bisect_left` 的循环，可行就记 `ans = mid`，求最大往右找，求最小往左找。", 6.55, 2.85, 2.95, 2.25, { fontSize: 11, fill: C.mint, tcolor: C.dark, lsm: 1.15 });
 }
 
 // 6 grid dp vs search
@@ -566,7 +586,7 @@ print(min_path_sum([[1, 3, 1], [1, 5, 1], [4, 2, 1]]))    # 7`, 0.5, 1.1, 9.0, 2
     "BFS 若在出队时才标记 visited，会发生什么？构造一个例子说明队列会变多大。",
     "为什么无权图的 BFS 第一次访问就是最短距离？用归纳法证明。",
     "边权只有 0 和 1 的图，能否不用堆而用双端队列做到 O(V+E)？（提示：0 权走 appendleft）",
-    "二分答案时，`feasible` 不单调会怎样？为「河中跳房子」构造一个错误的判定函数看结果。",
+    "二分答案时，`check` 不单调会怎样？为「河中跳房子」构造一个错误的判定函数看结果。",
     "变换的迷宫（T04129）的状态要加一维什么？为什么普通的 `visited[x][y]` 不够用？",
   ];
   qs.forEach((q, i) => {
@@ -582,7 +602,7 @@ summarySlide("本周小结", [
   ["BFS 三条铁律", "**用 `deque`**、**入队时标记 visited**、**步数跟着节点走**。"],
   ["怎么选", "**要「最短」就 BFS，要「所有」就 DFS**；边权不同用 **Dijkstra**（堆 + 过期条目跳过）。"],
   ["多源 · 带状态", "多源 BFS 一遍解决「到最近的某类点的距离」；带状态 BFS 剪枝条件是「不更优就不扩展」。"],
-  ["二分答案", "三步：定范围、写判定、二分；**无环网格 → DP，有环 → 搜索**。"],
+  ["二分答案", "三步：定范围、写判定、套 `bisect_left` 循环；**无环网格 → DP，有环 → 搜索**。"],
 ]);
 
 // Next week
