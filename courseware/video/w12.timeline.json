@@ -1,9 +1,9 @@
 {
   "voice": "zh-CN-YunyangNeural",
   "rate": "+0%",
-  "total": "20:37",
-  "source_pptx_sha256": "beb405d9316fddfe9a4ba1350af694db0b7b943393830a293fbe470bbd1092d9",
-  "source_script_sha256": "602d9c789c9764f9f4925f06603928461984824345335b3966e6fd51c85912a2",
+  "total": "21:50",
+  "source_pptx_sha256": "7fe5483cec6ab7a37f2e24e8d42f879c5f5e6c7bc12264ba82a8f88cc7bf5c40",
+  "source_script_sha256": "7cf03b619d7a5feb58e5a43df0a47db10ecb5751679e7cbf257cdcb350d38e0e",
   "sections": [
     {
       "page": 1,
@@ -207,57 +207,65 @@
     },
     {
       "page": 26,
-      "title": "例：月度开销",
+      "title": "反例：判定不单调会怎样",
       "start": "15:40",
-      "end": "16:43",
+      "end": "16:52",
+      "seconds": 72.5,
+      "chars": 354
+    },
+    {
+      "page": 27,
+      "title": "例：月度开销",
+      "start": "16:52",
+      "end": "17:56",
       "seconds": 63.8,
       "chars": 332
     },
     {
-      "page": 27,
+      "page": 28,
       "title": "网格 DP 与搜索的分界",
-      "start": "16:43",
-      "end": "17:25",
+      "start": "17:56",
+      "end": "18:38",
       "seconds": 41.6,
       "chars": 193
     },
     {
-      "page": 28,
+      "page": 29,
       "title": "例：最小路径和",
-      "start": "17:25",
-      "end": "18:04",
+      "start": "18:38",
+      "end": "19:17",
       "seconds": 39.4,
       "chars": 201
     },
     {
-      "page": 29,
+      "page": 30,
       "title": "本周作业",
-      "start": "18:04",
-      "end": "18:51",
+      "start": "19:17",
+      "end": "20:03",
       "seconds": 46.5,
       "chars": 231
     },
     {
-      "page": 30,
+      "page": 31,
       "title": "思考题",
-      "start": "18:51",
-      "end": "19:35",
-      "seconds": 44.5,
-      "chars": 229
+      "start": "20:03",
+      "end": "20:49",
+      "seconds": 45.4,
+      "chars": 240
     },
     {
-      "page": 31,
+      "page": 32,
       "title": "本周小结",
-      "start": "19:35",
-      "end": "20:18",
+      "start": "20:49",
+      "end": "21:31",
       "seconds": 42.5,
       "chars": 227
     },
     {
-      "page": 32,
+      "page": 33,
       "title": "下周预告",
-      "start": "20:18",
-      "end": "20:37",
+      "start": "21:31",
+      "end": "21:50",
       "seconds": 18.7,
       "chars": 78
     }

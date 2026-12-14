@@ -36,7 +36,7 @@ https://github.com/GMyhf/2026fall-cs101
 | 9 | `202610_ADS_W09_Recursion_Backtracking_DSU` | 40 | 29:12 | 回溯模板与三形态、剪枝、八皇后、并查集 |
 | 10 | `202611_ADS_W10_Intervals_DP_Intro` | 35 | 25:36 | 五类区间问题、差分、DP 三要素 |
 | 11 | `202611_ADS_W11_DP` | 31 | 20:07 | 0-1 / 完全 / 多重背包、LIS、LCS、降维 |
-| 12 | `202611_ADS_W12_DP_BFS` | 33 | 20:37 | BFS 三铁律、带状态 / 多源 BFS、Dijkstra、二分答案 |
+| 12 | `202611_ADS_W12_DP_BFS` | 33 | 21:50 | BFS 三铁律、带状态 / 多源 BFS、Dijkstra、二分答案 |
 | 13 | `202611_ADS_W13_Computer_Principles_2` | 32 | 20:38 | 编译与解释、GIL、虚拟内存、局部性、综合练习 |
 | 14 | `202612_ADS_W14_AI_Literacy_Exam_Recap` | 43 | 28:10 | LLM 原理、幻觉、提示词、12-03 月考与 12-10 模考讲评（12 题，C++ / Python 双解）、让 AI 做同一套题 |
 | 15 | `202612_ADS_W15_Knowledge_Graph_Neural_Network` | 36 | 23:56 | 知识图谱、RAG、神经网络、反向传播、CNN、本地运行大模型、笔试 AI 范围 |
@@ -44,7 +44,7 @@ https://github.com/GMyhf/2026fall-cs101
 
 课件合计 **641 页**，版面 16:9，中文字体 **微软雅黑**，代码字体 **Consolas**。
 第 3–16 周已改用 `pptx_builder` 重排、页数普遍增加；旁白讲稿已按新页数重写，视频已重新合成。
-16 周视频共 637 节（一节对应一页），`make_video.py NN --check` 全部通过（例外：第 12 周课件 2026-12-14 新增 P26「反例：判定不单调会怎样」，视频仍是加页前的 32 页版，待重新合成）。
+16 周视频共 641 节（一节对应一页），`make_video.py NN --check` 全部通过（例外：第 11 周课件在视频合成后改过二进制拆分的例子，视频待重新合成）。
 
 **附加课件**（不对应课程指南的某一周，登记在 `build_all.EXTRA_DECKS`，`python3 build_all.py nov` 生成；不计入上面的合计）：
 
