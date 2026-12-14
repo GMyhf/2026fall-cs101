@@ -1591,6 +1591,18 @@ def t_binary_answer(ns):
         assert me(costs, k) == want, (costs, k)
 
 
+@case('W12', '二分答案反例：判定不单调时的输出与讲义所写一致')
+def t_binary_answer_wrong(ns):
+    rh, wrong, cnt = ns['river_hopscotch'], ns['river_wrong'], ns['count_removed']
+    L, rocks = 25, [2, 11, 14, 17, 21]
+    nums = [cnt(L, rocks, g) for g in range(L + 1)]
+    assert nums == [0] * 3 + [1] + [2] + [3] * 2 + [4] * 5 + [5] * 14, nums
+    assert rh(L, 2, rocks) == 4
+    for m in range(6):
+        want = -1 if m in (2, 4) else rh(L, m, rocks)
+        assert wrong(L, m, rocks) == want, (m, wrong(L, m, rocks))
+
+
 @case('W12', '最小路径和 vs 枚举所有右/下路径')
 def t_min_path(ns):
     f = ns['min_path_sum']
