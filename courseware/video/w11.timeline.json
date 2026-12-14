@@ -1,9 +1,9 @@
 {
   "voice": "zh-CN-YunyangNeural",
   "rate": "+0%",
-  "total": "20:07",
-  "source_pptx_sha256": "87d12da1a214b860aeba11e631562f295246bbd7768f5e18c44577d99c6077e2",
-  "source_script_sha256": "50425f2f4d830e0cb16565fa2cf9798381fdb19839dac00020a77be83fb803e7",
+  "total": "20:25",
+  "source_pptx_sha256": "f11d3373d6714ded22e73b934b79377c536efc3a1a742d4f857249253ebefab0",
+  "source_script_sha256": "02d55aba7fbe0233aabbe6f0d37db6ffaa963ecb1e521183476a3ceff3a920eb",
   "sections": [
     {
       "page": 1,
@@ -97,159 +97,159 @@
       "page": 12,
       "title": "验证二进制拆分的正确性",
       "start": "07:12",
-      "end": "07:59",
-      "seconds": 47.0,
-      "chars": 223
+      "end": "08:17",
+      "seconds": 64.6,
+      "chars": 311
     },
     {
       "page": 13,
       "title": "「恰好装满」型：初始化的区别",
-      "start": "07:59",
-      "end": "08:46",
+      "start": "08:17",
+      "end": "09:03",
       "seconds": 46.4,
       "chars": 244
     },
     {
       "page": 14,
       "title": "二维费用背包",
-      "start": "08:46",
-      "end": "09:28",
+      "start": "09:03",
+      "end": "09:46",
       "seconds": 42.4,
       "chars": 215
     },
     {
       "page": 15,
       "title": "分数背包：贪心",
-      "start": "09:28",
-      "end": "10:10",
+      "start": "09:46",
+      "end": "10:27",
       "seconds": 41.6,
       "chars": 194
     },
     {
       "page": 16,
       "title": "Part 2　序列型 DP",
-      "start": "10:10",
-      "end": "10:23",
+      "start": "10:27",
+      "end": "10:41",
       "seconds": 13.7,
       "chars": 60
     },
     {
       "page": 17,
       "title": "最长上升子序列：O n 平方写法",
-      "start": "10:23",
-      "end": "11:04",
+      "start": "10:41",
+      "end": "11:22",
       "seconds": 40.5,
       "chars": 225
     },
     {
       "page": 18,
       "title": "最长上升子序列：O n log n 写法",
-      "start": "11:04",
-      "end": "11:49",
+      "start": "11:22",
+      "end": "12:07",
       "seconds": 45.3,
       "chars": 244
     },
     {
       "page": 19,
       "title": "最长上升子序列的两个变形",
-      "start": "11:49",
-      "end": "12:37",
+      "start": "12:07",
+      "end": "12:55",
       "seconds": 48.1,
       "chars": 248
     },
     {
       "page": 20,
       "title": "最长公共子序列",
-      "start": "12:37",
-      "end": "13:19",
+      "start": "12:55",
+      "end": "13:37",
       "seconds": 41.8,
       "chars": 218
     },
     {
       "page": 21,
       "title": "编辑距离：同一个二维框架",
-      "start": "13:19",
-      "end": "14:08",
+      "start": "13:37",
+      "end": "14:25",
       "seconds": 48.5,
       "chars": 253
     },
     {
       "page": 22,
       "title": "打家劫舍：不能取相邻",
-      "start": "14:08",
-      "end": "14:44",
+      "start": "14:25",
+      "end": "15:02",
       "seconds": 36.7,
       "chars": 186
     },
     {
       "page": 23,
       "title": "最大子矩阵：降维加 Kadane",
-      "start": "14:44",
-      "end": "15:28",
+      "start": "15:02",
+      "end": "15:46",
       "seconds": 44.0,
       "chars": 235
     },
     {
       "page": 24,
       "title": "Part 3　DP 的调试",
-      "start": "15:28",
-      "end": "15:40",
+      "start": "15:46",
+      "end": "15:57",
       "seconds": 11.2,
       "chars": 48
     },
     {
       "page": 25,
       "title": "三个检查点",
-      "start": "15:40",
-      "end": "16:08",
+      "start": "15:57",
+      "end": "16:26",
       "seconds": 28.4,
       "chars": 134
     },
     {
       "page": 26,
       "title": "打印 DP 表",
-      "start": "16:08",
-      "end": "16:43",
+      "start": "16:26",
+      "end": "17:01",
       "seconds": 35.4,
       "chars": 179
     },
     {
       "page": 27,
       "title": "与暴力对拍",
-      "start": "16:43",
-      "end": "17:24",
+      "start": "17:01",
+      "end": "17:41",
       "seconds": 40.4,
       "chars": 203
     },
     {
       "page": 28,
       "title": "本周作业",
-      "start": "17:24",
-      "end": "18:11",
+      "start": "17:41",
+      "end": "18:28",
       "seconds": 46.9,
       "chars": 225
     },
     {
       "page": 29,
       "title": "思考题",
-      "start": "18:11",
-      "end": "19:00",
+      "start": "18:28",
+      "end": "19:18",
       "seconds": 49.9,
       "chars": 238
     },
     {
       "page": 30,
       "title": "本周小结",
-      "start": "19:00",
-      "end": "19:48",
+      "start": "19:18",
+      "end": "20:06",
       "seconds": 47.6,
       "chars": 218
     },
     {
       "page": 31,
       "title": "下周预告",
-      "start": "19:48",
-      "end": "20:07",
+      "start": "20:06",
+      "end": "20:25",
       "seconds": 18.8,
       "chars": 89
     }
