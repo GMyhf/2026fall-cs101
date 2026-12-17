@@ -904,7 +904,7 @@ print(math.isclose(0.1 + 0.2, 0.3))                  # True
 print(abs((0.1 + 0.2) - 0.3) < 1e-9)                 # True
 
 from decimal import Decimal
-print(Decimal('0.1') + Decimal('0.2'))               # 0.3   —— 十进制精确运算
+print(Decimal('0.1') + Decimal('0.2'))               # 0.3   —— 十进制浮点，这里恰好精确
 ```
 
 - `math.isclose`：相对误差比较。
