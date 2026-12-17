@@ -74,60 +74,62 @@ Revised 2026-12-16，对照 2026 秋讲义与课件修订
 
 #### 输入处理
 
-str.split(sep=None) 最常用，几乎无处不在。注意有时候需要加上sep参数以在指定的地方分隔，以及要确认分隔出的段数是否统一，形如a,b = input().split()在input不是分出恰好两段的时候会导致RE。如果不知道具体分出几段可以直接使用input().split()，会返回一个列表
+`str.split(sep=None)` 最常用，几乎无处不在。注意有时候需要加上sep参数以在指定的地方分隔，以及要确认分隔出的段数是否统一，形如`a, b = input().split()`在input不是分出恰好两段的时候会导致RE。如果不知道具体分出几段可以直接使用`input().split()`，会返回一个列表
 
 split也常和map配合使用，例如将每个输入都转为整数。还是同样的问题，确认会被分成多少段；另外注意map返回的是一个map对象，要想索引或切片之类的得转成list
 
-例如info = list(map(int,input().split()))；也有info = [int(x) for x in input().split()]的写法，都行
+例如`info = list(map(int, input().split()))`；也有`info = [int(x) for x in input().split()]`的写法，都行
 
 【2026 补】数据量大（10⁵ 行以上）时一次读完最快；不知道有几组数据时读到文件尾：
 
 ```python
 import sys
-data = sys.stdin.read().split()      # 一次读完，再用下标依次取
+
+data = sys.stdin.read().split()  # 一次读完，再用下标依次取
 ```
 
 ```python
 import sys
-for line in sys.stdin:               # 逐行读到 EOF
+
+for line in sys.stdin:  # 逐行读到 EOF
     if not line.strip():
         continue
     a = list(map(int, line.split()))
 ```
 
-输出很多行时先收集到列表里，最后print('\n'.join(out))一次输出。
+输出很多行时先收集到列表里，最后`print('\n'.join(out))`一次输出。
 
 #### 字符串处理
 
-str.title()首字母大写（每个单词）  str.lower()/upper()每个字母小/大写  str.strip()去除空格，有相应的rstrip/lstrip去掉尾部/头部的空格 在格式化字符串时可能有用（查到strip也可以带参数，去掉指定的某些字符，但是没用过）
+`str.title()`首字母大写（每个单词）  `str.lower()`/`upper()`每个字母小/大写  `str.strip()`去除首尾的空白字符（不只是空格，还包括`\t`、`\n`、`\r`，用`sys.stdin`逐行读入时行尾的换行就靠它去掉），有相应的`rstrip`/`lstrip`只去掉尾部/头部 在格式化字符串时可能有用（查到strip也可以带参数，去掉指定的某些字符，但是没用过）
 
 空格处理有时候很麻烦（OJ04030 统计单词数）
 
 字符串是不可变对象！可以取索引、切片、连接（“+”），但是不能修改。如果需要修改用列表会更好（不然就得每次弄一个新的字符串，浪费内存）
 
-ord() chr() 可以完成字符与ASCII码的转化，有些时候（比如要把字母和其在字母表内的顺序对应时）有用（但是我很少用）
+`ord()` `chr()` 可以完成字符与ASCII码的转化，有些时候（比如要把字母和其在字母表内的顺序对应时）有用（但是我很少用）
 
-str.find()查找指定字符，注意如果有的话会返回第一个找到的，如果没有会返回-1而不是报错！（这些特性有时候很好用但是另一些时候可能导致错误）
+`str.find()`查找指定字符，注意如果有的话会返回第一个找到的，如果没有会返回-1而不是报错！（这些特性有时候很好用但是另一些时候可能导致错误）
 
-str.zfill()自动在前面补0补到所需位数
+`str.zfill()`自动在前面补0补到所需位数
 
 #### 格式化输出
 
-python格式化输出有三种方式：C风格的print("%d,%.1f" %(ans,res))，str.format方法print('{},{:.1f}'.format(ans,res))以及比较新的特性f-string print(f'{ans},{res:.1f}')。其中format方法和f-string可以带各种参数，自由度非常高（但是我基本上只会用第一种。。。后面两种用的很少而且很不熟）
+python格式化输出有三种方式：C风格的`print("%d,%.1f" %(ans,res))`，`str.format`方法`print('{},{:.1f}'.format(ans,res))`以及比较新的特性f-string `print(f'{ans},{res:.1f}')`。其中format方法和f-string可以带各种参数，自由度非常高（但是我基本上只会用第一种。。。后面两种用的很少而且很不熟）
 
-另外在输出时常用的str.join(list)方法，可以简洁输出一个列表中的元素，但是注意这里的list里面的元素必须是str类型，否则会报错
+另外在输出时常用的`str.join(list)`方法，可以简洁输出一个列表中的元素，但是注意这里的list里面的元素必须是str类型，否则会报错
 
-print是可以带sep和end参数的，设置输出之间的间隔和输出之后的结束字符（默认sep=' '也就是print两个数之间会自带空格；end='\n'也就是输出之后会自动换行）有时候用这些参数可以方便格式化输出
+print是可以带sep和end参数的，设置输出之间的间隔和输出之后的结束字符（默认`sep=' '`也就是print两个数之间会自带空格；`end='\n'`也就是输出之后会自动换行）有时候用这些参数可以方便格式化输出
 
 
 
 ### 2.数学运算
 
-Python支持大整数运算（这点比C好太多了），但是注意数很大的时候运算可能会很慢，所以应当用提前取模的办法尽量避免超大数的运算（OJ02706 麦森数）。取模的幂直接用pow(a,b,mod)。
+Python支持大整数运算（这点比C好太多了），但是注意数很大的时候运算可能会很慢，所以应当用提前取模的办法尽量避免超大数的运算（OJ02706 麦森数）。取模的幂直接用`pow(a, b, mod)`。
 
-【2026 补】较新的Python（3.11起）默认不允许超过4300位的int与str互转，会抛ValueError；真要转可先调sys.set_int_max_str_digits(0)，老版本没有这个函数。
+【2026 补】较新的Python（3.11起）默认不允许超过4300位的int与str互转，会抛`ValueError`；真要转可先调`sys.set_int_max_str_digits(0)`，老版本没有这个函数。
 
-float('inf')表示无穷大，在初始化某些边界值时可能有用（当然你也可以写一个很大的数，但是万一脑子一抽数的大小没写够。。。。。。就尴尬了）
+`float('inf')`表示无穷大，在初始化某些边界值时可能有用（当然你也可以写一个很大的数，但是万一脑子一抽数的大小没写够。。。。。。就尴尬了）
 
 Python的float自然也有精度问题，所以很多公式数学上没问题但是会WA。。。尽量用int运算（OJ01064 网线主管），有除法的时候如果确保整除，用//代替/（OJ18155 组合乘积）。除法还要注意是否可能出现除以0的情况（OJ18223 24点）
 
@@ -137,13 +139,15 @@ float的等于判断不能用“==”，要用绝对值的差小于某个极小�
 
 需要准确表示十进制小数时可以用decimal库，这是另外一个类（但是我没用过，好像大部分时候也没必要用）
 
-【2026 补】Decimal也是浮点数，只不过是**十进制**浮点，有效位数可以自己设（默认28位）。所以0.1这样的十进制小数能准确存下，Decimal('0.1')+Decimal('0.2')==Decimal('0.3')成立；但位数不够时照样要舍入，Decimal(1)/3\*3就不等于1。构造时要传字符串，Decimal(0.1)会把float的误差一起带进来。要绝对精确的分数运算，用fractions.Fraction。
+【2026 补】Decimal也是浮点数，只不过是**十进制**浮点，有效位数可以自己设（默认28位）。所以0.1这样的十进制小数能准确存下，`Decimal('0.1') + Decimal('0.2') == Decimal('0.3')`成立；但位数不够时照样要舍入，`Decimal(1) / 3 * 3`就不等于1。构造时要传字符串，`Decimal(0.1)`会把float的误差一起带进来。要绝对精确的分数运算，用`fractions.Fraction`。
 
 Python也支持复数运算，但是由于精度问题很多数学公式用上去会WA，所以似乎没什么用
 
 进制转化：bin,oct,hex 注意得到的是带前缀的字符串
 
-***math库***：各种常用数学运算都有。最常用的sqrt(当然似乎可以用\*\*0.5代替；判断完全平方数请用math.isqrt，int(x\*\*0.5)对大数可能差1),对数、三角、反三角也都有；还有e,pi等常数，inf表示无穷大；前面提到的floor,ceil,isclose；一般的取幂pow,阶乘factorial,组合数comb。这些工具有时候有用。
+***math库***：各种常用数学运算都有。最常用的sqrt（当然似乎可以用`**0.5`代替；判断完全平方数请用`math.isqrt`，`int(x**0.5)`对大数可能差1），对数、三角、反三角也都有；还有`e`、`pi`等常数，`inf`表示无穷大；前面提到的`floor`、`ceil`、`isclose`；阶乘`factorial`，组合数`comb`。这些工具有时候有用。
+
+【2026 补】取幂不要用`math.pow`：它先把参数转成float再算，大整数会丢精度，也不能取模。用内置的`pow(a, b)`或`a ** b`，整数的非负整数次幂是精确的；取模用`pow(a, b, mod)`。
 
 
 
@@ -153,23 +157,23 @@ Python中最常用的两个内置类型，用好了相当强大
 
 #### 列表（有序）
 
-list由于实现的原因，方便索引和增加append以及弹出尾端元素pop（都是O(1)的）。但是注意del remove pop(0) insert index等都是O(n)的！反复remove很有可能导致超时，这里的办法一般是开一个真值表先打标记（参见“懒删除”）
+list由于实现的原因，方便索引和增加append以及弹出尾端元素pop（都是O(1)的）。但是注意`remove`、`pop(0)`、`insert`、`index`等都是O(n)的！`del a[i]`要把后面的元素整体前移，是O(n-i)：删开头最慢，`del a[-1]`则和`pop()`一样是O(1)。反复remove很有可能导致超时，这里的办法一般是开一个真值表先打标记（参见“懒删除”）
 
-切片操作关于所切长度是线性复杂度，反复切片也很可能超时；切片list[k:l]当k>=l时不会报错而是返回空列表（指换算成非负下标之后，例如[1,2,3][1:-1]是[2]）
+切片操作关于所切长度是线性复杂度，反复切片也很可能超时；切片`list[k:l]`当`k >= l`时不会报错而是返回空列表（指换算成非负下标之后，例如`[1, 2, 3][1:-1]`是`[2]`）
 
-判断in list也是线性复杂度！尽量避免in list的判断，必要时最好用dict或set代替。
+判断`in list`也是线性复杂度！尽量避免`in list`的判断，必要时最好用dict或set代替。
 
-查找值list.index()慎用，不仅是线性复杂度，而且在找不到的时候会抛出ValueError
+查找值`list.index()`慎用，不仅是线性复杂度，而且在找不到的时候会抛出`ValueError`
 
 Python特性：允许负数下标，-n到n-1都合法，超出这个范围才会报错。大部分时候会带来方便，但是有时候会让事情变麻烦（try……except可能无效）
 
-注意函数有无返回值：list.sort(),list.reverse()都是原地修改而不返回，如要用返回值需用sorted()和reversed()（注意reversed()返回的不是列表而是reversed对象，如需用列表要用list转换类型，但是for循环则不需要转换，参见“可迭代对象”）
+注意函数有无返回值：`list.sort()`,`list.reverse()`都是原地修改而不返回，如要用返回值需用`sorted()`和`reversed()`（注意`reversed()`返回的不是列表而是一个反向迭代器，只能遍历一次，如需用列表要用`list()`转换类型，但是for循环则不需要转换，参见“可迭代”）
 
-sum([])会返回0，但是min/max([])会报错！一定要小心
+`sum([])`会返回0，但是`min([])`和`max([])`会报错！一定要小心
 
-列表解析式：[f(x) for x in list (if P(x))] 创建列表时很不错的简便方式；注意外面要用中括号，用小括号的话得到的是一个生成器
+列表解析式：`[f(x) for x in a if P(x)]`（`if`部分可以没有），创建列表时很不错的简便方式；注意外面要用中括号，用小括号的话得到的是一个生成器
 
-列表可以相加，相当于连接；对应list.extend()方法（效果一样）（我更习惯用append，但是据说一次加上很多元素的话extend会更快）
+列表可以相加，相当于连接；对应`list.extend()`方法（效果一样）（我更习惯用append，但是据说一次加上很多元素的话extend会更快）
 
 遍历列表的时候通常用for循环；但是尽量避免一边循环一边删除/添加元素。如果必须的话建议改用while循环。
 
@@ -177,38 +181,38 @@ sum([])会返回0，但是min/max([])会报错！一定要小心
 
 ```python
 people = [("bob", 20), ("amy", 20), ("cid", 18)]
-people.sort(key=lambda p: (-p[1], p[0]))     # 年龄降序，同龄按名字升序
+people.sort(key=lambda p: (-p[1], p[0]))  # 年龄降序，同龄按名字升序
 ```
 
 **浅拷贝问题**：说实话这块底层原理我也不太清晰。。。但是如何避免出错大概是知道的
 
 基本原则：大于1维很可能出问题，尽量不要用*或者copy拷贝一个列表，不要在不同的地方引用同一个列表变量
 
-例如[0] * m不会有问题，但是[[0] * m] * n会出问题（每行会一起变）
+例如`[0] * m`不会有问题，但是`[[0] * m] * n`会出问题（每行会一起变）
 
-这种时候可以写成[[0] * m for _ in range(n)] (_ 表示无用变量)
+这种时候可以写成`[[0] * m for _ in range(n)]` (_ 表示无用变量)
 
-拷贝一维列表的时候有时需要用a = b[:]复制一份，因为a=b的话a和b会指向同一个列表（参见“DFS回溯“）
+拷贝一维列表的时候有时需要用`a = b[:]`复制一份，因为`a = b`的话a和b会指向同一个列表（参见“DFS回溯“）
 
-但是二维列表的话这样写仍然会出问题：外层是新的，里面的每一行还是原来那几行。二维的写法是[row[:] for row in a]；另一个选择是使用copy模块中的deepcopy深拷贝（但是好像比较耗资源，我一般是用别的办法绕开，没怎么用过deepcopy）
+但是二维列表的话这样写仍然会出问题：外层是新的，里面的每一行还是原来那几行。二维的写法是`[row[:] for row in a]`；另一个选择是使用copy模块中的deepcopy深拷贝（但是好像比较耗资源，我一般是用别的办法绕开，没怎么用过deepcopy）
 
-#### 字典（无序键值对）
+#### 字典（键值对）
 
 这玩意居然是内置的基本数据类型，实在是太强大了。
 
-key和value都可以是任意类型的东西，所以自由度非常高（不过key一定要是可哈希的，粗略理解可以认为是不可变的，比如list不能作为key；但用list作为value是非常常见的）。而且字典用哈希实现，访问、删除、修改、查找（in dict)的平均复杂度都是O(1)，有非常好的性能
+key和value都可以是任意类型的东西，所以自由度非常高（不过key一定要是可哈希的，粗略理解可以认为是不可变的，比如list不能作为key；但用list作为value是非常常见的）。而且字典用哈希实现，访问、删除、修改、查找（`in d`）的平均复杂度都是O(1)，有非常好的性能
 
 把有些信息用字典提前存下来，在需要的时候直接访问，有时是降低复杂度的好办法（参见“打表（桶）“）
 
 dict有时候可以代替多维列表（用元组作为key），可以避免下标-1脑子抽风的情况。而且这个时候几个维度是完全对称的，不像list会有一个烦人的嵌套顺序。但是坏处在于字典占用的空间会比列表大不少，有MLE的风险
 
-字典从Python 3.7起保证按插入顺序遍历（但是我一般还是当无序的来用），注意插入顺序不等于大小顺序。如果要按key的大小遍历用for k in sorted(d)，按value的大小用for k in sorted(d,key=d.get)
+字典从Python 3.7起保证按插入顺序遍历（但是我一般还是当无序的来用），注意插入顺序不等于大小顺序。如果要按key的大小遍历用`for k in sorted(d)`，按value的大小用`for k in sorted(d, key=d.get)`
 
-dict.keys()/values()/items()分别返回键/值/键值对的视图（可以直接遍历，要索引得先转成list）
+`dict.keys()/values()/items()`分别返回键/值/键值对的视图（可以直接遍历，要索引得先转成list）
 
-dict.get(key[,default])查找指定key的value，如果key不存在不会报错而是返回给定的默认值，不给就返回None（有时候可能有用但是这个方法我没用过）
+`dict.get(key[,default])`查找指定key的value，如果key不存在不会报错而是返回给定的默认值，不给就返回None（有时候可能有用但是这个方法我没用过）
 
-dict.pop(key[,default])弹出指定键值对并返回value，key不存在又没给默认值时会抛KeyError（我也没用过）。注意这两个方法的默认值只能按位置传，写d.get(k,0)，写成d.get(k,default=0)会抛TypeError
+`dict.pop(key[,default])`弹出指定键值对并返回value，key不存在又没给默认值时会抛`KeyError`（我也没用过）。注意这两个方法的默认值只能按位置传，写`d.get(k, 0)`，写成`d.get(k, default=0)`会抛`TypeError`
 
 注意dict的key要求互不相同；如果key已经存在，再赋值时会直接覆盖。对于某些需要保留重数的题要小心。
 
@@ -230,7 +234,7 @@ dict.pop(key[,default])弹出指定键值对并返回value，key不存在又没�
 
 注意全局变量与局部变量（特别是在DFS中，有时候需要在函数体内加上一行global语句），以及函数是否更改了变量的值（这个说实话我也不太清晰）
 
-匿名函数lambda x,y:f(x,y) 有时候比单独定义一个函数方便得多（尤其在作为key参数的时候）
+匿名函数`lambda x, y:f(x, y)` 有时候比单独定义一个函数方便得多（尤其在作为key参数的时候）
 
 函数主要用于封装一段程序以便重复调用或者让程序逻辑更清晰
 
@@ -244,15 +248,13 @@ dict.pop(key[,default])弹出指定键值对并返回value，key不存在又没�
 
 #### 元组tuple
 
-不可变对象，一般用于记录信息，例如作为字典中的key，或者表示点的坐标。注意使用元组的时候可以写a,b = info[i]，省略小括号。
+不可变对象，一般用于记录信息，例如作为字典中的key，或者表示点的坐标。取出来时可以直接解包：`a, b = info[i]`。
 
-#### 枚举enumerate
-
-一般用法是for i,x in enumerate(list),遍历list中的（下标，值）对，有时可以简化程序（我没怎么用过）
+【2026 补】构成元组的是逗号，不是小括号：`1,`是元组，`(1)`只是1，单元素元组要写`(1,)`。另外，不可变不等于可哈希：元组里的元素都可哈希时，它才能当key，`([1, 2], 3)`就不行。
 
 #### 集合set
 
-可以看成只有key没有value的字典，无重复值，无序，在需要去重的时候可能有用。集合中各种操作也是平均O(1)的，包括in set判断。不过集合也比较费空间。
+可以看成只有key没有value的字典，无重复值，无序，在需要去重的时候可能有用。集合中各种操作也是平均O(1)的，包括`in set`判断。不过集合也比较费空间。
 
 #### *array模块* 
 
@@ -276,17 +278,23 @@ dict.pop(key[,default])弹出指定键值对并返回value，key不存在又没�
 
 **双端队列deque**：头尾的删除和添加操作都是O(1)的，兼具queue（参见“BFS”）和stack（参见“递归”）的功能，在某些算法中是必需的。但是注意deque访问中间元素是O(n)复杂度，它只方便对头尾进行操作
 
-#### 可迭代对象（iterable），可哈希对象（hashable），可索引对象（subscriptable）
+### 6.常用内置工具与对象特性
 
-对可迭代对象都可以用for循环遍历；很多方法的参数也不一定要是list而只需是可迭代对象，如reversed对象、range对象、生成器、map对象等
+#### 枚举enumerate
 
-只有可哈希对象可以作为字典的key；大部分可哈希对象和不可变对象是一致的
+一般用法是`for i, x in enumerate(a)`，遍历列表中的（下标，值）对，有时可以简化程序（我没怎么用过）
 
-只有可索引对象可以做取下标操作；这个有时候在报错中能够见到，譬如set是不能取下标的
+#### 可迭代（iterable）、可哈希（hashable）、支持下标（subscriptable）
 
+这三个说的是对象能做什么，不是某种数据结构。
 
+可迭代的对象都可以用for循环遍历；很多函数的参数也不一定要是list而只需可迭代，如反向迭代器、range对象、生成器、map对象等
 
-### 6.杂项
+只有可哈希的对象可以作为字典的key或放进集合；内置类型里不可变的大多可哈希，但元组要看里面的元素（参见“元组”）
+
+支持下标的对象才能写`a[i]`；这个有时候在报错中能够见到，譬如对set取下标会报`'set' object is not subscriptable`
+
+### 7.杂项
 
 #### *函数工具functools*
 
@@ -294,7 +302,7 @@ dict.pop(key[,default])弹出指定键值对并返回value，key不存在又没�
 
 最重要的lru_cache：自动打表机，帮忙缓存（参见“记忆化搜索”）
 
-cmp_to_key：用于将比较函数转化为key函数提供给sort之类作参数
+`cmp_to_key`：用于将比较函数转化为key函数提供给sort之类作参数
 
 还有一些reduce之类的东西，我不熟，也不会用
 
@@ -302,7 +310,7 @@ cmp_to_key：用于将比较函数转化为key函数提供给sort之类作参数
 
 可以对迭代器操作，某些时候还挺有用的
 
-排列permutations,组合combinations,连接chain,笛卡尔积product,累积accumulate(自动前缀和),分组groupby等（我都不熟，有需要可以自己查）
+排列`permutations`,组合`combinations`,连接`chain`,笛卡尔积`product`,累积`accumulate`(自动前缀和),分组`groupby`等（我都不熟，有需要可以自己查）
 
 #### *二分查找工具bisect*
 
@@ -314,23 +322,23 @@ cmp_to_key：用于将比较函数转化为key函数提供给sort之类作参数
 
 
 
-其他的小东西比如list(zip(*matrix))作转置，isinstance判断类型之类的，这种实现小技巧我是真不太会，也不太关心（不过确实好用，方便，**希望大家不要学我，多掌握一些这种小技巧没坏处**）
+其他的小东西比如`list(zip(*matrix))`作转置，`isinstance`判断类型之类的，这种实现小技巧我是真不太会，也不太关心（不过确实好用，方便，**希望大家不要学我，多掌握一些这种小技巧没坏处**）
 
-### 7.矩阵【2026 补】
+### 8.矩阵【2026 补】
 
 见 [W06](../courseware/202610_ADS_W06_Matrices_Sorting_Greedy.md) 第 1 节。矩阵题不难，失分多在越界和下标写反。
 
 ```python
 a = [[1, 2, 3], [4, 5, 6]]
-trans = [list(row) for row in zip(*a)]           # 转置
-cw = [list(row) for row in zip(*a[::-1])]        # 顺时针90°：先上下翻转再转置
-ccw = [list(row) for row in zip(*a)][::-1]       # 逆时针90°：先转置再上下翻转
+trans = [list(row) for row in zip(*a)]  # 转置
+cw = [list(row) for row in zip(*a[::-1])]  # 顺时针90°：先上下翻转再转置
+ccw = [list(row) for row in zip(*a)][::-1]  # 逆时针90°：先转置再上下翻转
 
-m, n = len(a), len(a[0])                         # 保护圈：外面围一圈0，访问邻居不用判越界
+m, n = len(a), len(a[0])  # 保护圈：外面围一圈0，访问邻居不用判越界
 b = [[0] * (n + 2)] + [[0] + row + [0] for row in a] + [[0] * (n + 2)]
 ```
 
-### 8.复杂度速查【2026 补】
+### 9.复杂度速查【2026 补】
 
 见 [W04](../courseware/202609_ADS_W04_Python_Basics_Algorithm_Analysis.md) 第 2、3 节。先看数据范围，再想算法：
 
@@ -340,7 +348,7 @@ b = [[0] * (n + 2)] + [[0] + row + [0] for row in a] + [[0] * (n + 2)]
 | ≤ 20 | O(2ⁿ) | 枚举子集、状压 |
 | ≤ 100 | O(n³) | 区间DP、三重循环 |
 | ≤ 1000 | O(n²) | 二维DP、两重循环 |
-| ≤ 10⁵ | O(nlogn) | 排序、二分、堆 |
+| ≤ 10⁵ | O(n log n) | 排序、二分、堆 |
 | ≤ 10⁶ | O(n) | 一遍扫描、双指针、前缀和 |
 
 内存也要估：10⁶个整数的列表约40MB。
@@ -363,12 +371,13 @@ b = [[0] * (n + 2)] + [[0] + row + [0] for row in a] + [[0] * (n + 2)]
 
 ```python
 primes = []
-is_prime = [True]*N
-is_prime[0] = False;is_prime[1] = False
-for i in range(2,N):
+is_prime = [True] * N
+is_prime[0] = False
+is_prime[1] = False
+for i in range(2, N):
     if is_prime[i]:
         primes.append(i)
-        for k in range(i*i,N,i): #用素数去筛掉它的倍数，比i*i小的已经被更小的素数筛过
+        for k in range(i * i, N, i):  # 用素数去筛掉它的倍数，比i*i小的已经被更小的素数筛过
             is_prime[k] = False
 ```
 
@@ -376,16 +385,17 @@ for i in range(2,N):
 
 ```python
 primes = []
-is_prime = [True]*N
-is_prime[0] = False;is_prime[1] = False
-for i in range(2,N):
+is_prime = [True] * N
+is_prime[0] = False
+is_prime[1] = False
+for i in range(2, N):
     if is_prime[i]:
         primes.append(i)
-    for p in primes: #筛掉每个数的素数倍
-        if p*i >= N:
+    for p in primes:  # 筛掉每个数的素数倍
+        if p * i >= N:
             break
-        is_prime[p*i] = False
-        if i % p == 0: #这样能保证每个数都被它的最小素因数筛掉！
+        is_prime[p * i] = False
+        if i % p == 0:  # 这样能保证每个数都被它的最小素因数筛掉！
             break
 ```
 
@@ -419,7 +429,7 @@ greedy的核心在于充分减少需要考虑的情况数。这需要对象在�
 
 装箱问题，乌鸦坐飞机：从大往小塞，尽量塞满。比较简单的贪心
 
-OJ25566 CPU调度：容易猜到贪心策略是把w[i]长的尽量往前放，这样“不怎么挤占后面的空间”，但证明并不容易。对于这个题来说，**直觉**很重要。
+OJ25566 CPU调度：容易猜到贪心策略是把`w[i]`长的尽量往前放，这样“不怎么挤占后面的空间”，但证明并不容易。对于这个题来说，**直觉**很重要。
 
 OJ04137 最小新整数：转换思路，考虑留下l=n-k位。注意到留下的数要尽可能小，首先是首位要尽可能小（**分析最优解性质**），于是留下的第一个数一定是前k+1位中最小的（因为前k+1位中至少要留下一位），设为第t位。如果t=k+1则已经做完，否则前t位已经不用考虑（删t-1位，留1位），接下来要删k-t+1位，那么留下的第一个数一定是剩下前k-t+2位中最小的。依此类推。（这里其实有一点递归的思想，决定第一个要删掉的数之后化归为一个更小的同构问题）
 
@@ -427,12 +437,16 @@ OJ12559 最大最小整数：这里的麻烦在于有一个整数是另一个的
 
 ```python
 from functools import cmp_to_key
-def cmp(x,y): #x,y是字符串；x+y更大则x排前面
-    if x+y == y+x:
+
+
+def cmp(x, y):  # x,y是字符串；x+y更大则x排前面
+    if x + y == y + x:
         return 0
-    return -1 if x+y > y+x else 1
-largest = ''.join(sorted(strs,key=cmp_to_key(cmp)))
-smallest = ''.join(sorted(strs,key=cmp_to_key(cmp),reverse=True))
+    return -1 if x + y > y + x else 1
+
+
+largest = "".join(sorted(strs, key=cmp_to_key(cmp)))
+smallest = "".join(sorted(strs, key=cmp_to_key(cmp), reverse=True))
 ```
 
 OJ02181 jumping cows：直观看应该奇数时间喝最高的，偶数时间喝最低的，但问题在于必须按顺序喝，也就是必须找出原序列的一个子列。这里的key point在于**把原序列分成若干个单调段**（这在处理序列问题时常常有用，例如OJ26976 摆动序列），可以利用局部调整证明奇数时间喝“高峰”，偶数时间喝“低谷”一定是最优的。OJ26971 分发糖果也是类似的思路，也是需要把序列的单调段拆出来，但是计算时更麻烦
@@ -440,14 +454,14 @@ OJ02181 jumping cows：直观看应该奇数时间喝最高的，偶数时间喝
 具体实现的时候需要一些技巧，记录并判断目前的单调方向，例如像下面这么写：
 
 ```python
-info.append(0) #末尾哨兵，否则i=n-1时info[i+1]越界
-sign = 1 #1表示正在找高峰，-1表示正在找低谷
+info.append(0)  # 末尾哨兵，否则i=n-1时info[i+1]越界
+sign = 1  # 1表示正在找高峰，-1表示正在找低谷
 cnt = 0
 ans = 0
 for i in range(n):
-    if (info[i+1]-info[i])*sign<0:
+    if (info[i + 1] - info[i]) * sign < 0:
         cnt += 1
-        ans += sign*info[i] #高峰加，低谷减
+        ans += sign * info[i]  # 高峰加，低谷减
         sign = -sign
 ```
 
@@ -458,10 +472,10 @@ OJ04151 电影节（routine组里是16067），OJ01328 Radar Installation，OJ27
 这类区间问题普遍的办法是将区间排序（注意按左端点和右端点排序是有区别的！见下表），然后按顺序考虑每一个区间，每次将**第一个满足要求**的区间加进来，同时**更新**剩下区间所需满足的要求（通常是区间右端点），完成一轮操作。以“选最多的不相交区间”为例，大概像下面这么写：
 
 ```python
-now_right = float('-inf')
+now_right = float("-inf")
 cnt = 0
-for l,r in sorted(info,key=lambda x:x[1]): #必须按右端点排！按左端点排会被又早又长的区间骗
-    if l>now_right: #端点相接不算重叠时改成>=
+for l, r in sorted(info, key=lambda x: x[1]):  # 必须按右端点排！按左端点排会被又早又长的区间骗
+    if l > now_right:  # 端点相接不算重叠时改成>=
         cnt += 1
         now_right = r
 ```
@@ -502,14 +516,14 @@ OJ18164 剪绳子：这题首先要**转换思维角度**，把“剪绳子”�
 
 #### 数据结构：栈stack
 
-递归的底层实现实际上是用栈，也就是说原则上可以用栈来手动实现递归。栈在python中可以直接用列表list来模拟，“后进先出”。有时候递归时会出现递归次数超出限制的情况，常用的操作是sys.setrecursionlimit()，简单处理后通常就没有问题；实在不行就手动用栈来实现（我好像还没用过，写法见DFS一节末尾）
+递归的底层实现实际上是用栈，也就是说原则上可以用栈来手动实现递归。栈在python中可以直接用列表list来模拟，“后进先出”。有时候递归时会出现递归次数超出限制的情况，常用的操作是`sys.setrecursionlimit()`，简单处理后通常就没有问题；实在不行就手动用栈来实现（我好像还没用过，写法见DFS一节末尾）
 
 应用栈/递归的典型问题：OJ03704 扩号匹配问题，OJ02775 文件结构图，OJ02694 波兰表达式（应用递归是前序、中序、后序表达式转换和求值的标准方法）注意想清楚何时入栈/出栈，递归时何时调用子问题，何时返回。
 
 【2026 补】递归深度其实有**两道墙**（[W08](../courseware/202610_ADS_W08_Recursion.md) §2.2）：
 
-- 第一道是解释器自己数的层数，默认1000，setrecursionlimit调的就是它，撞上了抛RecursionError；
-- 第二道是C语言层面的限制，setrecursionlimit管不到。加了@lru_cache的递归会穿过C代码，讲义在Python 3.12.3上实测约3300层封顶，调多大都没用。
+- 第一道是解释器自己数的层数，默认1000，`setrecursionlimit`调的就是它，撞上了抛`RecursionError`；
+- 第二道是C语言层面的限制，`setrecursionlimit`管不到。加了`@lru_cache`的递归会穿过C代码，讲义在Python 3.12.3上实测约3300层封顶，调多大都没用。
 
 所以深度可能上万时别指望调参数，改成递推或显式栈。复杂度的估法：**时间≈调用树的节点数×每个节点的工作量，栈深≈树高**。
 
@@ -518,20 +532,22 @@ OJ18164 剪绳子：这题首先要**转换思维角度**，把“剪绳子”�
 分治也是递归，只是子问题互不重叠（有重叠就该用DP）。最常考的是归并时顺便数逆序对（[W06](../courseware/202610_ADS_W06_Matrices_Sorting_Greedy.md) §2.3，12月模考的OJ05472 求逆序对数）：
 
 ```python
-def sort_count(a): #返回(排好序的a,逆序对数)，O(nlogn)
+def sort_count(a):  # 返回(排好序的a,逆序对数)，O(nlogn)
     if len(a) <= 1:
-        return a,0
-    mid = len(a)//2
-    left,x = sort_count(a[:mid])
-    right,y = sort_count(a[mid:])
-    merged = [];i = 0;cnt = x+y
+        return a, 0
+    mid = len(a) // 2
+    left, x = sort_count(a[:mid])
+    right, y = sort_count(a[mid:])
+    merged = []
+    i = 0
+    cnt = x + y
     for v in right:
-        while i < len(left) and left[i] <= v: #相等不算逆序
+        while i < len(left) and left[i] <= v:  # 相等不算逆序
             merged.append(left[i])
             i += 1
-        cnt += len(left)-i #左半剩下的都比v大
+        cnt += len(left) - i  # 左半剩下的都比v大
         merged.append(v)
-    return merged+left[i:],cnt
+    return merged + left[i:], cnt
 ```
 
 
@@ -548,7 +564,7 @@ def sort_count(a): #返回(排好序的a,逆序对数)，O(nlogn)
 
 【2026 补】[W10](../courseware/202611_ADS_W10_Intervals_DP_Intro.md) §2.2 把这一点说得更准：**最优子结构是状态定义的性质，不是题目的性质**。检验办法是问自己：把子问题的最优解换成次优解，父问题会不会反而更好？如果会，多半是**状态少了一维**，把父问题还需要知道的信息（剩余容量、已用次数、上一步选了什么）补进状态。
 
-动笔前先写清三行：**状态**（dp[i]是什么，一句话说清）、**转移**、**边界**（以及答案在哪个状态里）。最稳的路线是：暴力递归→加记忆化→需要时再改成递推。
+动笔前先写清三行：**状态**（`dp[i]`是什么，一句话说清）、**转移**、**边界**（以及答案在哪个状态里）。最稳的路线是：暴力递归→加记忆化→需要时再改成递推。
 
 下面给出一些常见的DP问题类型和例子：
 
@@ -565,47 +581,48 @@ def sort_count(a): #返回(排好序的a,逆序对数)，O(nlogn)
 经典问题。考虑序列A的前i项和序列B的前j项的最长公共子序列，按最后一位是否相等转移。（这种**截取序列前若干项作为子状态**的手法在DP问题中几乎成为了一种标准方法）
 
 ```python
-dp = [[0]*(len(B)+1) for _ in range(len(A)+1)] #dp[i][j]对应A的前i项、B的前j项
-for i in range(1,len(A)+1):
-    for j in range(1,len(B)+1):
-        if A[i-1] == B[j-1]:
-            dp[i][j] = dp[i-1][j-1]+1
+dp = [[0] * (len(B) + 1) for _ in range(len(A) + 1)]  # dp[i][j]对应A的前i项、B的前j项
+for i in range(1, len(A) + 1):
+    for j in range(1, len(B) + 1):
+        if A[i - 1] == B[j - 1]:
+            dp[i][j] = dp[i - 1][j - 1] + 1
         else:
-            dp[i][j] = max(dp[i-1][j],dp[i][j-1])
+            dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])
 ans = dp[len(A)][len(B)]
 ```
 
-注：最长回文子序列问题可化归为最长公共子序列问题：可以证明，A的最长回文子序列长度等于A与reversed(A)的最长公共子序列长度（并不显然）。例如OJ01159 Palindrome 就可如此解决。
+注：最长回文子序列问题可化归为最长公共子序列问题：可以证明，A的最长回文子序列长度等于A与`reversed(A)`的最长公共子序列长度（并不显然）。例如OJ01159 Palindrome 就可如此解决。
 
 #### 最长单调子序列
 
 经典问题。以递增为例，考虑以第i项结尾的最长单调子序列，枚举该子序列中倒数第二项完成转移。（这里有一个**分类**的想法，按末位分类，对于末位确定的序列方便转移）
 
 ```python
-dp = [1]*n
-for i in range(1,n):
+dp = [1] * n
+for i in range(1, n):
     for j in range(i):
-        if A[j]<A[i]:
-            dp[i] = max(dp[i],dp[j]+1)
-ans = max(dp) #答案不一定以最后一项结尾
+        if A[j] < A[i]:
+            dp[i] = max(dp[i], dp[j] + 1)
+ans = max(dp)  # 答案不一定以最后一项结尾
 ```
 
-还有一个nlogn的算法，非常巧妙（我自己肯定想不到）。维护数组d,d[i-1]表示**长为i的递增子序列中末位最小值**。可以非常巧妙地维护d数组，需要应用二分查找工具。
+还有一个O(n log n)的算法，非常巧妙（我自己肯定想不到）。维护数组d,`d[i-1]`表示**长为i的递增子序列中末位最小值**。可以非常巧妙地维护d数组，需要应用二分查找工具。
 
 ```python
 import bisect
-d = [A[0]] #A为空时要先特判
+
+d = [A[0]]  # A为空时要先特判
 ans = 1
-for i in range(1,n):
-    if A[i]>d[-1]:
+for i in range(1, n):
+    if A[i] > d[-1]:
         d.append(A[i])
         ans += 1
     else:
-        index = bisect.bisect_left(d,A[i])
+        index = bisect.bisect_left(d, A[i])
         d[index] = A[i]
 ```
 
-【2026 补】这是严格递增的写法；允许相等时，条件改成A[i]>=d[-1]，并换用bisect_right。d的**长度**是对的，但d本身通常不是一个真实的子序列，不能直接当方案输出。
+【2026 补】这是严格递增的写法；允许相等时，条件改成`A[i] >= d[-1]`，并换用`bisect_right`。d的**长度**是对的，但d本身通常不是一个真实的子序列，不能直接当方案输出。
 
 #### 背包问题
 
@@ -616,10 +633,10 @@ for i in range(1,n):
 考虑取前i个物品用t时间所能得到的最大值，枚举第i个物品是否取完成转移。注意这里**加上时间参数t**，因为转移过程中t的限定可能会变。“加参数”是DP问题中最重要的技巧之一。
 
 ```python
-dp = [0]*(T+1) #下标要能取到T
+dp = [0] * (T + 1)  # 下标要能取到T
 for i in range(n):
-    for t in range(T,time[i]-1,-1):
-        dp[t] = max(dp[t],dp[t-time[i]]+value[i])
+    for t in range(T, time[i] - 1, -1):
+        dp[t] = max(dp[t], dp[t - time[i]] + value[i])
 ans = dp[T]
 ```
 
@@ -634,14 +651,14 @@ ans = dp[T]
 最简单的思路是将多个同样的物品看成多个不同的物品，从而化为0-1背包。稍作优化：可以改善拆分方式，譬如将m个1拆成x_1,x_2,……,x_t个1，只需要这些x_i中取若干个的和能组合出1至m即可。最高效的拆分方式是尽可能拆成2的幂，也就是所谓“二进制优化”
 
 ```python
-dp = [0]*(T+1)
+dp = [0] * (T + 1)
 for i in range(n):
     all_num = nums[i]
     k = 1
-    while all_num>0:
-        use_num = min(k,all_num) #处理最后剩不足2的幂的情形
-        for t in range(T,use_num*time[i]-1,-1):
-            dp[t] = max(dp[t-use_num*time[i]]+use_num*value[i],dp[t])
+    while all_num > 0:
+        use_num = min(k, all_num)  # 处理最后剩不足2的幂的情形
+        for t in range(T, use_num * time[i] - 1, -1):
+            dp[t] = max(dp[t - use_num * time[i]] + use_num * value[i], dp[t])
         k *= 2
         all_num -= use_num
 ```
@@ -653,16 +670,16 @@ for i in range(n):
 【2026 补】用set容易超时，可以用一个大整数当集合：第k个二进制位为1表示k能凑出来，“加入一件重w的物品”就是一次移位再按位或。配合二进制拆分：
 
 ```python
-mask = (1<<(m+1))-1 #只关心0到m
-bits = 1 #只有0能凑出来
-for w,c in zip(value,count): #面值w的硬币有c枚
+mask = (1 << (m + 1)) - 1  # 只关心0到m
+bits = 1  # 只有0能凑出来
+for w, c in zip(value, count):  # 面值w的硬币有c枚
     k = 1
-    while c>0:
-        use = min(k,c)
-        bits = (bits | bits<<(use*w)) & mask #随时截断，否则总面值很大时bits会越来越长
+    while c > 0:
+        use = min(k, c)
+        bits = (bits | bits << (use * w)) & mask  # 随时截断，否则总面值很大时bits会越来越长
         c -= use
         k *= 2
-ans = bin(bits).count('1')-1 #1到m中能凑出的个数，减掉0
+ans = bin(bits).count("1") - 1  # 1到m中能凑出的个数，减掉0
 ```
 
 有时候可能需要考虑在给定所选物品的数量的情况下最优化，这时dp数组要多带一个数量参数（忘记哪个题了）
@@ -673,22 +690,22 @@ ans = bin(bits).count('1')-1 #1到m中能凑出的个数，减掉0
 
 【2026 补】[W11](../courseware/202611_ADS_W11_DP.md) 里另外几个常考的点：
 
-- **“恰好装满”只改初始化**：dp[0]=0，其余求最大用-inf、求最小用+inf，表示“到不了”。忘了改就会退化成“至多装满”，而且不报错。
-- **求方案数**把max换成加法，dp[0]=1。这时循环顺序决定含义：物品在外层是组合（不计顺序），容量在外层是排列（计顺序）。
+- **“恰好装满”只改初始化**：`dp[0] = 0`，其余求最大用`-inf`、求最小用`+inf`，表示“到不了”。忘了改就会退化成“至多装满”，而且不报错。
+- **求方案数**把max换成加法，`dp[0] = 1`。这时循环顺序决定含义：物品在外层是组合（不计顺序），容量在外层是排列（计顺序）。
 - **物品可以切分**就不是背包DP，按单位价值贪心即可（OJ04110 圣诞老人的礼物）。
-- 认不出背包也很常见：12月月考的OJ27307 大佬相助，小A打怪物i期间小B能打time[i]只，一次解决time[i]+1只，于是变成“至少装满n”的0-1背包，容量超过n的都记在n上。
+- 认不出背包也很常见：12月月考的OJ27307 大佬相助，小A打怪物i期间小B能打`time[i]`只，一次解决`time[i]+1`只，于是变成“至少装满n”的0-1背包，容量超过n的都记在n上。
 
 #### 区间DP【2026 补】
 
-状态是一段区间dp[i][j]，大区间由小区间推出，所以i从大到小、j从小到大。12月月考的OJ28970 预测赢家：两人轮流从两端取数，dp[i][j]表示只剩a[i..j]时，轮到取的人最多能领先多少分。
+状态是一段区间`dp[i][j]`，大区间由小区间推出，所以i从大到小、j从小到大。12月月考的OJ28970 预测赢家：两人轮流从两端取数，`dp[i][j]`表示只剩`a[i..j]`时，轮到取的人最多能领先多少分。
 
 ```python
-dp = [[0]*n for _ in range(n)]
-for i in range(n-1,-1,-1):
+dp = [[0] * n for _ in range(n)]
+for i in range(n - 1, -1, -1):
     dp[i][i] = a[i]
-    for j in range(i+1,n):
-        dp[i][j] = max(a[i]-dp[i+1][j],a[j]-dp[i][j-1]) #减去对手在剩余区间里的领先
-ans = dp[0][n-1] >= 0 #平局算先手赢
+    for j in range(i + 1, n):
+        dp[i][j] = max(a[i] - dp[i + 1][j], a[j] - dp[i][j - 1])  # 减去对手在剩余区间里的领先
+ans = dp[0][n - 1] >= 0  # 平局算先手赢
 ```
 
 #### 给状态加一维【2026 补】
@@ -696,20 +713,21 @@ ans = dp[0][n-1] >= 0 #平局算先手赢
 网格上只能向右/向下走时没有环，可以直接DP；能往四个方向走就有环，要用搜索。12月月考的OJ30220 星际贸易航线：路径上可以把一个负数格翻成正数，求最大路径和。多记一维“翻过没有”就行：
 
 ```python
-NEG = float('-inf')
-f0 = [NEG]*m #走到这格、还没翻过
-f1 = [NEG]*m #走到这格、已经翻过
+NEG = float("-inf")
+f0 = [NEG] * m  # 走到这格、还没翻过
+f1 = [NEG] * m  # 走到这格、已经翻过
 for i in range(n):
     for j in range(m):
         v = grid[i][j]
         if i == 0 and j == 0:
-            b0 = 0;b1 = NEG
+            b0 = 0
+            b1 = NEG
         else:
-            b0 = max(f0[j],f0[j-1] if j else NEG)
-            b1 = max(f1[j],f1[j-1] if j else NEG)
-        f0[j] = b0+v
-        f1[j] = max(b1+v,b0-v if v<0 else NEG)
-ans = max(f0[-1],f1[-1])
+            b0 = max(f0[j], f0[j - 1] if j else NEG)
+            b1 = max(f1[j], f1[j - 1] if j else NEG)
+        f0[j] = b0 + v
+        f1[j] = max(b1 + v, b0 - v if v < 0 else NEG)
+ans = max(f0[-1], f1[-1])
 ```
 
 #### 采用合适的顺序遍历
@@ -735,19 +753,20 @@ OJ01661帮助Jimmy：每次会往下跳，按**高度**从下往上遍历即可�
 基本想法：每次搜当前节点的邻点，实质上就是“按距离搜索”。经典写法是维护一个队列，每次取出队头的点，并将它的所有邻点放入队列。
 
 ```python
-from collections import defaultdict,deque
+from collections import defaultdict, deque
+
 vis = defaultdict(bool)
 vis[start] = True
 points = deque()
-points.append((0,start))
+points.append((0, start))
 while points:
-    step,now = points.popleft()
+    step, now = points.popleft()
     if now == end:
         ans = step
         break
     for follow in neighbour[now]:
         if not vis[follow]:
-            points.append((step+1,follow))
+            points.append((step + 1, follow))
             vis[follow] = True
 ```
 
@@ -757,9 +776,10 @@ while points:
 
 ```python
 from collections import deque
+
 dist = {}
 for x in graph:
-    dist[x] = float('inf')
+    dist[x] = float("inf")
 dist[start] = 0
 points = deque()
 points.append(start)
@@ -770,8 +790,8 @@ while points:
         ans = d
         break
     for follow in neighbour[now]:
-        if dist[follow] > d+1:
-            dist[follow] = d+1
+        if dist[follow] > d + 1:
+            dist[follow] = d + 1
             points.append(follow)
 ```
 
@@ -779,6 +799,7 @@ while points:
 
 ```python
 from collections import defaultdict
+
 vis = defaultdict(bool)
 vis[start] = True
 sheaf = {start}
@@ -794,7 +815,7 @@ while True:
     for point in sheaf:
         for follow in neighbour[point]:
             if not vis[follow]:
-                vis[follow] = True #漏掉这句会来回走，终点不可达时死循环
+                vis[follow] = True  # 漏掉这句会来回走，终点不可达时死循环
                 new_sheaf.add(follow)
     sheaf = new_sheaf
 ```
@@ -833,23 +854,24 @@ OJ04130 Saving Tang Monk：这题几乎是顶配的BFS题。为了处理钥匙�
 
 ```python
 import heapq
+
 dist = {}
 for x in graph:
-    dist[x] = float('inf')
+    dist[x] = float("inf")
 dist[start] = 0
 points = []
-heapq.heappush(points,(0,start))
+heapq.heappush(points, (0, start))
 while points:
-    step,now = heapq.heappop(points)
+    step, now = heapq.heappop(points)
     if now == end:
         ans = step
         break
-    if step > dist[now]: #过期条目：now已经以更短的距离出过队
+    if step > dist[now]:  # 过期条目：now已经以更短的距离出过队
         continue
     for follow in neighbour[now]:
-        if dist[follow] > step+weight[(now,follow)]:
-            dist[follow] = step+weight[(now,follow)]
-            heapq.heappush(points,(dist[follow],follow))
+        if dist[follow] > step + weight[(now, follow)]:
+            dist[follow] = step + weight[(now, follow)]
+            heapq.heappush(points, (dist[follow], follow))
 ```
 
 这里注意：在边带权的情形，如果要用vis数组标记，必须**出队标记**而不是入队标记，因为只有出队时最短距离才稳定。但这可能带来额外的时间复杂度。对于**点带权**的情形，入队标记没有问题。
@@ -858,20 +880,21 @@ while points:
 
 【2026 补】Dijkstra**不能有负权边**。spfa可以处理负权边，但最坏要O(VE)；边权非负时优先用Dijkstra（[W12](../courseware/202611_ADS_W12_DP_BFS.md) 第 3 节，OJ20106 走山路）。
 
-边权只有0和1时不需要堆，用deque就行：走0权边appendleft，走1权边append（0-1 BFS）。12月模考的OJ21515 电话线路就是二分答案再加0-1 BFS。
+边权只有0和1时不需要堆，用deque就行：走0权边`appendleft`，走1权边append（0-1 BFS）。12月模考的OJ21515 电话线路就是二分答案再加0-1 BFS。
 
 ```python
 from collections import deque
-dist = {x:float('inf') for x in graph}
+
+dist = {x: float("inf") for x in graph}
 dist[start] = 0
 points = deque([start])
 while points:
     now = points.popleft()
     for follow in neighbour[now]:
-        d = dist[now]+weight[(now,follow)] #weight只有0和1
+        d = dist[now] + weight[(now, follow)]  # weight只有0和1
         if d < dist[follow]:
             dist[follow] = d
-            if weight[(now,follow)] == 0:
+            if weight[(now, follow)] == 0:
                 points.appendleft(follow)
             else:
                 points.append(follow)
@@ -890,31 +913,35 @@ DFS在某种意义上很“暴力”，常常带有“枚举遍历”的意味�
 这是最经典的DFS问题，问能否走到出口、输出可行路径、输出连通分支数、输出连通块大小等。这种问题应用经典的图搜索DFS即可解决，不需要回溯，**每个点只需要搜到一次**，所以**不需要撤销标记**。
 
 ```python
-directions = [(-1,0),(1,0),(0,-1),(0,1)]
+directions = [(-1, 0), (1, 0), (0, -1), (0, 1)]
 cnt = 0
 ans = []
-vis = [[False]*n for _ in range(m)]
-def dfs(r,c):
+vis = [[False] * n for _ in range(m)]
+
+
+def dfs(r, c):
     global area
     if vis[r][c]:
         return
     vis[r][c] = True
     area += 1
-    for dr,dc in directions:
-        if 0<=r+dr<m and 0<=c+dc<n and info[r+dr][c+dc]!='#':
-            dfs(r+dr,c+dc)
+    for dr, dc in directions:
+        if 0 <= r + dr < m and 0 <= c + dc < n and info[r + dr][c + dc] != "#":
+            dfs(r + dr, c + dc)
+
+
 for i in range(m):
     for j in range(n):
-        if not vis[i][j] and info[i][j]!='#': #起点也要判墙，否则每堵墙都会被当成一块
+        if not vis[i][j] and info[i][j] != "#":  # 起点也要判墙，否则每堵墙都会被当成一块
             cnt += 1
             area = 0
-            dfs(i,j)
+            dfs(i, j)
             ans.append(area)
 ```
 
 注意这里要对下标越界与否做判断；另一种写法是在外面加一圈“#”作为保护圈，从而可以省去判断。
 
-稍微麻烦一点的题目：OJ23558 有界的深度优先搜索，需要带step参数，在step=L时return
+稍微麻烦一点的题目：OJ23558 有界的深度优先搜索，需要带step参数，在`step = L`时return
 
 #### DFS回溯（枚举）
 
@@ -927,31 +954,35 @@ for i in range(m):
 下面以输出所有可能的最短路径为例展示回溯问题的写法。
 
 ```python
-vis = [[False]*n for _ in range(m)]
-directions = [(-1,0),(1,0),(0,1),(0,-1)]
+vis = [[False] * n for _ in range(m)]
+directions = [(-1, 0), (1, 0), (0, 1), (0, -1)]
 ans = []
-dist = float('inf')
-def dfs(r,c,pre,step):
-    global dist,ans #函数里要给它们重新赋值
-    if step>dist:
+dist = float("inf")
+
+
+def dfs(r, c, pre, step):
+    global dist, ans  # 函数里要给它们重新赋值
+    if step > dist:
         return
-    if vis[r][c] or info[r][c]=='#':
+    if vis[r][c] or info[r][c] == "#":
         return
     vis[r][c] = True
-    pre.append((r,c))
-    if r==end_r and c==end_c: #到终点不能直接return，否则下面的撤销执行不到
-        if step<dist:
-            ans = [pre[:]] #要加入的是pre的copy，因为pre会变
+    pre.append((r, c))
+    if r == end_r and c == end_c:  # 到终点不能直接return，否则下面的撤销执行不到
+        if step < dist:
+            ans = [pre[:]]  # 要加入的是pre的copy，因为pre会变
             dist = step
-        else: #此时step==dist
+        else:  # 此时step==dist
             ans.append(pre[:])
     else:
-        for dr,dc in directions:
-            if 0<=r+dr<m and 0<=c+dc<n:
-                dfs(r+dr,c+dc,pre,step+1) #也有在这里做选择和撤销选择的写法，也可以
+        for dr, dc in directions:
+            if 0 <= r + dr < m and 0 <= c + dc < n:
+                dfs(r + dr, c + dc, pre, step + 1)  # 也有在这里做选择和撤销选择的写法，也可以
     vis[r][c] = False
-    pre.pop() #回溯，“撤销选择”
-dfs(start_r,start_c,[],0)
+    pre.pop()  # 回溯，“撤销选择”
+
+
+dfs(start_r, start_c, [], 0)
 ```
 
 【2026 补】这里用“所有最短路径”只是为了展示回溯。单纯求最短步数用BFS。
@@ -960,14 +991,17 @@ dfs(start_r,start_c,[],0)
 
 | 形态 | 下一层 | 说明 |
 | ---- | ---- | ---- |
-| 子集、组合（不可重复用） | dfs(i+1) | 不回头选，避免重复 |
-| 组合（可重复用） | dfs(i) | 还能再选自己 |
+| 子集、组合（不可重复用） | `dfs(i+1)` | 不回头选，避免重复 |
+| 组合（可重复用） | `dfs(i)` | 还能再选自己 |
 | 排列 | 每层从0开始，配used数组 | 选过的跳过 |
 
 ```python
-res = [];path = []
-used = [False]*len(nums)
+res = []
+path = []
+used = [False] * len(nums)
 nums.sort()
+
+
 def permute():
     if len(path) == len(nums):
         res.append(path[:])
@@ -975,11 +1009,17 @@ def permute():
     for i in range(len(nums)):
         if used[i]:
             continue
-        if i>0 and nums[i]==nums[i-1] and not used[i-1]: #有重复元素时去重：同一层相同的数只选第一个
+        if (
+            i > 0 and nums[i] == nums[i - 1] and not used[i - 1]
+        ):  # 有重复元素时去重：同一层相同的数只选第一个
             continue
-        used[i] = True;path.append(nums[i])
+        used[i] = True
+        path.append(nums[i])
         permute()
-        path.pop();used[i] = False
+        path.pop()
+        used[i] = False
+
+
 permute()
 ```
 
@@ -994,22 +1034,26 @@ permute()
 【2026 补】允许多次入栈是对的，但标记的时机要改：**出栈时打标记，离开时撤销**。入栈时就标记，同一层的兄弟会一起被标上，互相挡路。做法是每次进入一个点，先压一个“离开”记号，等它的子树全部处理完，记号才会弹出来，这时撤销：
 
 ```python
-paths = [];path = [];vis = set()
-stack = [(start,False)] #(点,是否为离开记号)
+paths = []
+path = []
+vis = set()
+stack = [(start, False)]  # (点,是否为离开记号)
 while stack:
-    now,leaving = stack.pop()
-    if leaving: #子树走完了，撤销选择
-        path.pop();vis.remove(now)
+    now, leaving = stack.pop()
+    if leaving:  # 子树走完了，撤销选择
+        path.pop()
+        vis.remove(now)
         continue
     if now in vis:
         continue
-    path.append(now);vis.add(now)
-    stack.append((now,True)) #压在孩子下面，所以最后才弹出
+    path.append(now)
+    vis.add(now)
+    stack.append((now, True))  # 压在孩子下面，所以最后才弹出
     if now == end:
         paths.append(path[:])
         continue
     for follow in neighbour[now]:
-        stack.append((follow,False))
+        stack.append((follow, False))
 ```
 
 ### 8.并查集（DSU）【2026 补】
@@ -1018,26 +1062,31 @@ while stack:
 
 ```python
 parent = list(range(n))
-size = [1]*n
+size = [1] * n
+
+
 def find(x):
     root = x
     while parent[root] != root:
         root = parent[root]
-    while parent[x] != root: #路径压缩；写成循环不怕递归太深
-        parent[x],x = root,parent[x]
+    while parent[x] != root:  # 路径压缩；写成循环不怕递归太深
+        parent[x], x = root, parent[x]
     return root
-def union(x,y):
-    rx = find(x);ry = find(y)
+
+
+def union(x, y):
+    rx = find(x)
+    ry = find(y)
     if rx == ry:
-        return False #本来就连通，无向图里说明这条边成环
-    if size[rx] < size[ry]: #小树挂到大树下
-        rx,ry = ry,rx
+        return False  # 本来就连通，无向图里说明这条边成环
+    if size[rx] < size[ry]:  # 小树挂到大树下
+        rx, ry = ry, rx
     parent[ry] = rx
     size[rx] += size[ry]
     return True
 ```
 
-两个优化都用上，单次操作可以当O(1)。连通块个数是find(i)==i的个数（OJ02524 宗教信仰）。如果题目要输出根的编号（12月模考的OJ18250 冰阔落 I），合并方向由题目规定，不能再按大小合并。有“同类/吃/被吃”这类关系时，把每个点拆成三个再合并（OJ01182 食物链）。
+两个优化都用上，单次操作可以当O(1)。连通块个数是`find(i) == i`的个数（OJ02524 宗教信仰）。如果题目要输出根的编号（12月模考的OJ18250 冰阔落 I），合并方向由题目规定，不能再按大小合并。有“同类/吃/被吃”这类关系时，把每个点拆成三个再合并（OJ01182 食物链）。
 
 
 
@@ -1058,24 +1107,24 @@ def union(x,y):
 【2026 补】前缀和与差分（[W06](../courseware/202610_ADS_W06_Matrices_Sorting_Greedy.md) §1.5、[W10](../courseware/202611_ADS_W10_Intervals_DP_Intro.md) §1.6）：
 
 ```python
-pre = [0]*(n+1) #pre[i]是前i项之和
+pre = [0] * (n + 1)  # pre[i]是前i项之和
 for i in range(n):
-    pre[i+1] = pre[i]+a[i]
-#a[l..r]的和 = pre[r+1]-pre[l]
+    pre[i + 1] = pre[i] + a[i]
+# a[l..r]的和 = pre[r+1]-pre[l]
 
-diff = [0]*(n+1) #差分：[l,r]同时加x，只改两个位置
-for l,r,x in ops:
+diff = [0] * (n + 1)  # 差分：[l,r]同时加x，只改两个位置
+for l, r, x in ops:
     diff[l] += x
-    diff[r+1] -= x
+    diff[r + 1] -= x
 cur = 0
 for i in range(n):
-    cur += diff[i] #cur就是位置i总共加了多少
+    cur += diff[i]  # cur就是位置i总共加了多少
 
-P = [[0]*(col+1) for _ in range(row+1)] #二维前缀和
+P = [[0] * (col + 1) for _ in range(row + 1)]  # 二维前缀和
 for i in range(row):
     for j in range(col):
-        P[i+1][j+1] = P[i][j+1]+P[i+1][j]-P[i][j]+mat[i][j]
-#左上(r1,c1)到右下(r2,c2)的和 = P[r2+1][c2+1]-P[r1][c2+1]-P[r2+1][c1]+P[r1][c1]
+        P[i + 1][j + 1] = P[i][j + 1] + P[i + 1][j] - P[i][j] + mat[i][j]
+# 左上(r1,c1)到右下(r2,c2)的和 = P[r2+1][c2+1]-P[r1][c2+1]-P[r2+1][c1]+P[r1][c1]
 ```
 
 #### 维护适当的信息
@@ -1092,23 +1141,26 @@ for i in range(row):
 - **滑动窗口**：右端一直往右，不满足条件时左端跟上来。
 
 ```python
-a.sort() #每组最多两件、总价不超过w，求最少组数；每件都不超过w
-i = 0;j = len(a)-1
+a.sort()  # 每组最多两件、总价不超过w，求最少组数；每件都不超过w
+i = 0
+j = len(a) - 1
 cnt = 0
-while i<=j:
-    if i<j and a[i]+a[j]<=w:
+while i <= j:
+    if i < j and a[i] + a[j] <= w:
         i += 1
-    j -= 1 #最贵的这件一定要走
+    j -= 1  # 最贵的这件一定要走
     cnt += 1
 ```
 
 ```python
-last = {};left = 0;best = 0 #最长的无重复字符子串
-for right,ch in enumerate(s):
-    if last.get(ch,-1) >= left:
-        left = last[ch]+1
+last = {}
+left = 0
+best = 0  # 最长的无重复字符子串
+for right, ch in enumerate(s):
+    if last.get(ch, -1) >= left:
+        left = last[ch] + 1
     last[ch] = right
-    best = max(best,right-left+1)
+    best = max(best, right - left + 1)
 ```
 
 #### 记忆化搜索
@@ -1118,15 +1170,18 @@ for right,ch in enumerate(s):
 基本想法是用一个表记录下已求解过的状态，递归**调用时先查表**，如果表里已经有该状态则不用重复求解
 
 ```python
-memo = {0:0,1:1}
+memo = {0: 0, 1: 1}
+
+
 def solve(n):
     if n in memo:
         return memo[n]
-    memo[n] = solve(n-1)+solve(n-2) #这里是普通的递归（以斐波那契为例），将n化为更小的问题，得到结果并记录
+    # 这里是普通的递归（以斐波那契为例），将n化为更小的问题，得到结果并记录
+    memo[n] = solve(n - 1) + solve(n - 2)
     return memo[n]
 ```
 
-***@lru_cache(maxsize=None)***
+#### `@lru_cache(maxsize=None)`
 
 这是python内置库functools中的工具，可以自动实现打表缓存的功能。注意函数的参数必须是**可哈希对象**，如果是列表之类的可变对象需要**转化成元组**再传入函数。
 
@@ -1166,28 +1221,29 @@ python内置二分查找工具，能够实现基本的二分查找功能而避�
 
 注意bisect库只适用于**升序序列**，对于降序序列需要将列中每个数取相反数再使用；如果要按指定的key排序，可以将每个元素变为元组，把key放到元组的第一个形成元组序列（这种方法在接下来的堆优化中也有应用）。Python 3.10起bisect支持key参数，但评测机版本不一定够新
 
-bisect_left和bisect_right分别表示插入可能位置中最靠左/右的位置；注意返回的是下标。
+`bisect_left`和`bisect_right`分别表示插入可能位置中最靠左/右的位置；注意返回的是下标。
 
-insort函数实现插入功能，原地修改列表而不返回值；但是**它是O(n)的**！往往并不能带来量级上的优化
+`insort`函数实现插入功能，原地修改列表而不返回值；但是**它是O(n)的**！往往并不能带来量级上的优化
 
 #### 手写二分查找
 
 有不同的维护边界条件的方式，重点是保持开、闭区间性质的统一，以及检查是否会陷入死循环：可以考虑刚刚没能退出循环的极端情况，想想l和r会如何变化。这样也有助于判断最后的答案到底是哪个变量。
 
 ```python
-l = 0;r = N+1 #左闭右开[l,r)，候选答案是0到N，所以上界多取1
+l = 0
+r = N + 1  # 左闭右开[l,r)，候选答案是0到N，所以上界多取1
 ans = -1
-while l<r:
-    mid = (l+r)//2
+while l < r:
+    mid = (l + r) // 2
     if is_valid(mid):
-        ans = mid #记下可行的mid，再试更大的
-        l = mid+1
+        ans = mid  # 记下可行的mid，再试更大的
+        l = mid + 1
     else:
         r = mid
-#求最大的可行值。循环结束时l是第一个不可行的数，所以ans等于l-1，不是l
+# 求最大的可行值。循环结束时l是第一个不可行的数，所以ans等于l-1，不是l
 ```
 
-【2026 补】求**最小**的可行值时两个分支对调：可行则ans=mid;r=mid，不可行则l=mid+1。循环和bisect_left的源码一样，mid一律下取整，不会死循环（[W12](../courseware/202611_ADS_W12_DP_BFS.md) 第 5 节）。
+【2026 补】求**最小**的可行值时两个分支对调：可行则`ans = mid`、`r = mid`，不可行则`l = mid + 1`。循环和`bisect_left`的源码一样，mid一律下取整，不会死循环（[W12](../courseware/202611_ADS_W12_DP_BFS.md) 第 5 节）。
 
 #### 二分查找的应用
 
@@ -1200,17 +1256,17 @@ while l<r:
 【2026 补】以OJ08210 河中跳房子为例，判定函数写成：
 
 ```python
-def is_valid(gap): #相邻石头间距都不小于gap，最多移走M块够不够
+def is_valid(gap):  # 相邻石头间距都不小于gap，最多移走M块够不够
     num = now = 0
-    for s in stones: #已排序，末尾加上河对岸L
-        if s-now < gap:
+    for s in stones:  # 已排序，末尾加上河对岸L
+        if s - now < gap:
             num += 1
         else:
             now = s
-    return num <= M #不能写成num == M
+    return num <= M  # 不能写成num == M
 ```
 
-**判定必须单调**。写成num==M就不单调了，二分照样结束、也不报错，但答案可能是错的，有时还碰巧能对。检查办法：在小数据上打印`[is_valid(x) for x in range(L+1)]`，True和False之间最多变化一次。
+**判定必须单调**。写成`num == M`就不单调了，二分照样结束、也不报错，但答案可能是错的，有时还碰巧能对。检查办法：在小数据上打印`[is_valid(x) for x in range(L+1)]`，True和False之间最多变化一次。
 
 
 
@@ -1220,25 +1276,28 @@ python有内置库heapq可以实现优先队列结构，在很多问题中非常
 
 注意heapq只有小根堆，要取最大值就存相反数。
 
-heapq最重要的功能是“分摊”**插入**与**查找最小值**的复杂度（同样分摊复杂度的数据结构还有树状数组和线段树，思想有点类似，但是超纲了而且得手写，很麻烦）。heappush和heappop的复杂度都是O(logn)，对于需要**不断更新**且**不断查找**的问题，heap常常是值得考虑的数据结构（OJ27256 当前队列中位数，OJ27384 候选人追踪）
+heapq最重要的功能是“分摊”**插入**与**查找最小值**的复杂度（同样分摊复杂度的数据结构还有树状数组和线段树，思想有点类似，但是超纲了而且得手写，很麻烦）。`heappush`和`heappop`的复杂度都是O(log n)，对于需要**不断更新**且**不断查找**的问题，heap常常是值得考虑的数据结构（OJ27256 当前队列中位数，OJ27384 候选人追踪）
 
 对于需要按指定key排序的问题，处理方法与“二分查找”一样。
 
 【2026 补】**对顶堆**求动态中位数（12月模考的OJ21509 序列的中位数）：low放较小的一半，high放较大的一半，保持low的个数等于high或多1，中位数就在low的堆顶。
 
 ```python
-from heapq import heappush,heappop
-low = [];high = [];mids = [] #low存相反数，当大根堆用
-for i,x in enumerate(a):
+from heapq import heappush, heappop
+
+low = []
+high = []
+mids = []  # low存相反数，当大根堆用
+for i, x in enumerate(a):
     if not low or x <= -low[0]:
-        heappush(low,-x)
+        heappush(low, -x)
     else:
-        heappush(high,x)
-    if len(low) > len(high)+1:
-        heappush(high,-heappop(low))
+        heappush(high, x)
+    if len(low) > len(high) + 1:
+        heappush(high, -heappop(low))
     elif len(low) < len(high):
-        heappush(low,-heappop(high))
-    if i%2 == 0: #已有奇数个数
+        heappush(low, -heappop(high))
+    if i % 2 == 0:  # 已有奇数个数
         mids.append(-low[0])
 ```
 
@@ -1249,9 +1308,10 @@ for i,x in enumerate(a):
 这里通常的解决方法是所谓“懒删除”，也即“逻辑删除”：需要删除一个元素时先对其打上标记，等到操作到该元素时再将其弹出去（由于一般list中删除的复杂度是线性的，故在一般列表中也常采用这种方法，操作时跳过打了标记的元素；但这种方法在heap中的运用更为典型）。打上标记后元素仍在序列中，但我们将其**视作已经不存在**进行操作；等到需要真正操作该元素（该元素已到堆顶）时，再做实质上的删除，这样实质上没有改变总的复杂度，但避免了从heap中直接删除元素。
 
 ```python
-#每次要删除x时out[x]+=1，out = defaultdict(int)
+# 每次要删除x时out[x]+=1，out = defaultdict(int)
 from heapq import heappop
-while ls and out[ls[0]]: #只看堆顶，不用弹出来再压回去
+
+while ls and out[ls[0]]:  # 只看堆顶，不用弹出来再压回去
     out[ls[0]] -= 1
     heappop(ls)
 new_min = ls[0] if ls else None
@@ -1264,8 +1324,8 @@ new_min = ls[0] if ls else None
 单调栈求“下一个更大的元素”（接雨水、柱状图中最大的矩形都是它的变形）：
 
 ```python
-nxt = [-1]*n #右边第一个更大元素的下标
-stack = [] #存下标，对应的值从栈底到栈顶不增
+nxt = [-1] * n  # 右边第一个更大元素的下标
+stack = []  # 存下标，对应的值从栈底到栈顶不增
 for i in range(n):
     while stack and a[stack[-1]] < a[i]:
         nxt[stack.pop()] = i
@@ -1276,14 +1336,16 @@ for i in range(n):
 
 ```python
 from collections import deque
-q = deque();window_max = [] #存下标，队首是当前窗口的最大值
+
+q = deque()
+window_max = []  # 存下标，队首是当前窗口的最大值
 for i in range(n):
     while q and a[q[-1]] <= a[i]:
         q.pop()
     q.append(i)
-    if q[0] <= i-k: #滑出了长为k的窗口
+    if q[0] <= i - k:  # 滑出了长为k的窗口
         q.popleft()
-    if i >= k-1:
+    if i >= k - 1:
         window_max.append(a[q[0]])
 ```
 
@@ -1346,7 +1408,7 @@ WA是最麻烦的。首先确认实现的正确性，确认没有弱智的多pri
 - [ ] 样例跑过了吗？输出的空格、换行、小数位对吗？
 - [ ] 有没有`[[0]*n]*m`、`x in list`、`list.pop(0)`？
 - [ ] 回溯存答案时拷贝了吗（`path[:]`）？每条返回路径都撤销了吗？
-- [ ] 0-1背包是倒序吗？“恰好装满”用±inf初始化了吗？dp开到T+1了吗？
+- [ ] 0-1背包是倒序吗？“恰好装满”用`±inf`初始化了吗？dp开到T+1了吗？
 - [ ] BFS是入队时标记的吗？状态少没少一维？
 - [ ] Dijkstra跳过过期条目了吗？
 - [ ] 二分的上界能试到最大的候选值吗？判定单调吗？
@@ -1384,8 +1446,12 @@ WA是最麻烦的。首先确认实现的正确性，确认没有弱智的多pri
 
 | 位置 | 原文 | 改为 |
 | ---- | ---- | ---- |
-| list.index | 找不到抛IndexError | 抛ValueError |
+| list.index | 找不到抛`IndexError` | 抛`ValueError` |
 | decimal | 不是浮点，不会损失精度 | 是十进制浮点，超出有效位数仍要舍入 |
+| 取幂 | 归在math库里 | 用内置`pow`，`math.pow`会转成float |
+| list的del | 一律O(n) | 删第i个是O(n-i)，删末尾是O(1) |
+| reversed | 返回reversed对象 | 返回反向迭代器 |
+| 字典 | 标题写“无序” | 按插入顺序遍历 |
 | 浅拷贝 | `[[[0]*m]*n]`会出问题 | `[[0]*m]*n`会出问题 |
 | jumping cows | `info[i+1]`越界；低谷也是加 | 末尾加哨兵0；低谷要减 |
 | 选不相交区间 | `sorted(info)`，按左端点 | 按右端点排 |
@@ -1403,4 +1469,4 @@ WA是最麻烦的。首先确认实现的正确性，确认没有弱智的多pri
 | 电影节的题号 | OJ16067（只在routine组） | practice组是OJ04151 |
 | heapq | 称为“单调队列” | 优先队列；单调队列另有一节 |
 
-另外，埃氏筛改为从i*i开始筛，懒删除改为只看堆顶，这两处原来的写法也对，只是慢一些。
+另外，埃氏筛改为从i*i开始筛，懒删除改为只看堆顶，这两处原来的写法也对，只是慢一些。文中代码统一按PEP 8排了版，enumerate和“可迭代、可哈希、支持下标”挪到单独一节，内容不受影响。
