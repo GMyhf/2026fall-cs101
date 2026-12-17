@@ -751,7 +751,8 @@ print(math.isclose(0.1 + 0.2, 0.3))          # True
 print(abs((0.1 + 0.2) - 0.3) < 1e-9)         # True
 
 from decimal import Decimal
-print(Decimal('0.1') + Decimal('0.2'))       # 0.3  —— 十进制精确运算`, 0.5, 2.65, 6.2, 1.8, { fontSize: 10.5, lang: "py" });
+print(Decimal('0.1') + Decimal('0.2'))       # 0.3
+# 十进制浮点，这里恰好精确`, 0.5, 2.65, 6.2, 1.8, { fontSize: 10.5, lang: "py" });
   callout(s, "三种办法", [
     "`math.isclose`：相对误差比较。",
     "`abs(a - b) < eps`：绝对误差，eps 常取 1e-9。",

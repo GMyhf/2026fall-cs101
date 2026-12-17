@@ -1,9 +1,9 @@
 {
   "voice": "zh-CN-YunyangNeural",
   "rate": "+0%",
-  "total": "37:39",
-  "source_pptx_sha256": "22a1c24c94706cc7a9ee3fcef15ff5591a9bbb8ed3882c03b1a8d3483f52a976",
-  "source_script_sha256": "edcff352dd409088c865522414bf023384502128aafcedb61aac549ef6837343",
+  "total": "37:46",
+  "source_pptx_sha256": "b4eeced898ee00fb05ac8b8d0b273a8dc34f200d7ffe3ad2c98f6932b8ed2028",
+  "source_script_sha256": "4b25e133e539f4960916069e0187af2e1f05928cf8e5592e88a9cc0c5d4b55df",
   "sections": [
     {
       "page": 1,
@@ -321,135 +321,135 @@
       "page": 40,
       "title": "浮点数陷阱与正确的比较方式",
       "start": "26:43",
-      "end": "27:31",
-      "seconds": 48.6,
-      "chars": 271
+      "end": "27:38",
+      "seconds": 55.4,
+      "chars": 312
     },
     {
       "page": 41,
       "title": "另一个陷阱：大整数放进浮点会丢精度",
-      "start": "27:31",
-      "end": "28:27",
+      "start": "27:38",
+      "end": "28:34",
       "seconds": 55.8,
       "chars": 282
     },
     {
       "page": 42,
       "title": "本课的硬规则",
-      "start": "28:27",
-      "end": "28:58",
+      "start": "28:34",
+      "end": "29:05",
       "seconds": 31.1,
       "chars": 153
     },
     {
       "page": 43,
       "title": "第 5 部分　字符编码",
-      "start": "28:58",
-      "end": "29:05",
+      "start": "29:05",
+      "end": "29:11",
       "seconds": 6.6,
       "chars": 23
     },
     {
       "page": 44,
       "title": "ASCII：七位，一百二十八个字符",
-      "start": "29:05",
-      "end": "29:47",
+      "start": "29:11",
+      "end": "29:54",
       "seconds": 42.2,
       "chars": 210
     },
     {
       "page": 45,
       "title": "ord 与 chr：字符与编号互转",
-      "start": "29:47",
-      "end": "30:36",
+      "start": "29:54",
+      "end": "30:43",
       "seconds": 48.8,
       "chars": 259
     },
     {
       "page": 46,
       "title": "字符集不等于编码方式",
-      "start": "30:36",
-      "end": "31:23",
+      "start": "30:43",
+      "end": "31:30",
       "seconds": 47.0,
       "chars": 256
     },
     {
       "page": 47,
       "title": "手工编码一次：「中」",
-      "start": "31:23",
-      "end": "32:06",
+      "start": "31:30",
+      "end": "32:13",
       "seconds": 43.6,
       "chars": 222
     },
     {
       "page": 48,
       "title": "str 与 bytes：字符数不等于字节数",
-      "start": "32:06",
-      "end": "32:43",
+      "start": "32:13",
+      "end": "32:50",
       "seconds": 36.7,
       "chars": 210
     },
     {
       "page": 49,
       "title": "乱码的本质",
-      "start": "32:43",
-      "end": "33:27",
+      "start": "32:50",
+      "end": "33:34",
       "seconds": 43.6,
       "chars": 249
     },
     {
       "page": 50,
       "title": "第 6 部分　计算机文化",
-      "start": "33:27",
-      "end": "33:35",
+      "start": "33:34",
+      "end": "33:42",
       "seconds": 8.0,
       "chars": 32
     },
     {
       "page": 51,
       "title": "几位必须知道的人",
-      "start": "33:35",
-      "end": "34:27",
+      "start": "33:42",
+      "end": "34:34",
       "seconds": 52.3,
       "chars": 272
     },
     {
       "page": 52,
       "title": "摩尔定律与它的放缓",
-      "start": "34:27",
-      "end": "35:01",
+      "start": "34:34",
+      "end": "35:08",
       "seconds": 34.1,
       "chars": 170
     },
     {
       "page": 53,
       "title": "本周练习",
-      "start": "35:01",
-      "end": "35:47",
+      "start": "35:08",
+      "end": "35:54",
       "seconds": 46.3,
       "chars": 244
     },
     {
       "page": 54,
       "title": "思考题",
-      "start": "35:47",
-      "end": "36:31",
+      "start": "35:54",
+      "end": "36:38",
       "seconds": 43.4,
       "chars": 214
     },
     {
       "page": 55,
       "title": "本周小结",
-      "start": "36:31",
-      "end": "37:19",
+      "start": "36:38",
+      "end": "37:26",
       "seconds": 48.6,
       "chars": 238
     },
     {
       "page": 56,
       "title": "下周预告",
-      "start": "37:19",
-      "end": "37:39",
+      "start": "37:26",
+      "end": "37:46",
       "seconds": 20.0,
       "chars": 104
     }

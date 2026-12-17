@@ -27,7 +27,7 @@ https://github.com/GMyhf/2026fall-cs101
 | ---- | ---- | ---- | ---- | ---- |
 | 1 | `202609_ADS_W01_Overview_Platform_AI_Basics` | 32 | 16:46 | 课程概述、学习平台、AI 基础、第一个 Python 程序 |
 | 2 | `202609_ADS_W02_VM_Shell_DevEnv` | 45 | 32:41 | 虚拟机、xLab 实验环境、Linux Shell、uv 开发环境、语法练习与 30 道入门题 |
-| 3 | `202609_ADS_W03_Computer_Principles_1` | 56 | 37:39 | 图灵机与停机问题、冯·诺依曼结构、进制与补码、位运算、浮点、ASCII / UTF-8 |
+| 3 | `202609_ADS_W03_Computer_Principles_1` | 56 | 37:46 | 图灵机与停机问题、冯·诺依曼结构、进制与补码、位运算、浮点、ASCII / UTF-8 |
 | 4 | `202609_ADS_W04_Python_Basics_Algorithm_Analysis` | 42 | 24:23 | 容器与代价、大 O、从数据范围倒推算法、埃氏筛 |
 | 5 | `202609_ADS_W05_October_Exam_Review` | 34 | 19:55 | 10 月月考样卷（6 题 / 112 分钟）、订正方法、考场策略 |
 | 6 | `202610_ADS_W06_Matrices_Sorting_Greedy` | 59 | 35:43 | 保护圈、矩阵乘法、二维前缀和、排序、贪心与交换论证 |
